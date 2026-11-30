@@ -34,17 +34,17 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m ipykernel install --user --name cxr-gpu --display-name "CXR GPU"
 ```
 
-GPU 설치 조합: [PyTorch 공식 설치 명령](https://pytorch.org/get-started/previous-versions/). 기존 `requirements.txt`는 과거 CPU 환경 기록이므로 GPU 설치에는 `requirements-gpu-common.txt`를 사용한다.
+GPU 설치 조합: [PyTorch 공식 설치 명령](https://pytorch.org/get-started/previous-versions/). 공통 실행 패키지는 `requirements-gpu-common.txt`를 사용한다.
 
 ## 3. 영상 준비
 
-별도로 전달받은 `vit_clahe_colab.zip`을 저장소 최상위에 둔다. 이 ZIP은 학습·검증 영상 20,948장과 이전 코드가 들어 있는 전송 파일이다. **전체 ZIP을 수동으로 저장소에 풀지 않는다.** 아래 명령은 필요한 영상만 추출하고 Git에 저장된 분할 목록을 설치한다. 이전 코드로 덮어쓰지 않는다.
+NIH ChestX-ray14 원본 또는 이미 준비한 영상 폴더를 사용한다. 메타데이터는 `data/raw/Data_Entry_2017.csv`, 영상은 `data/raw/images/<Image Index>.png`에 둔다. 데이터 출처와 고정 테스트 준비는 [재현 안내](REPRODUCIBILITY.md)를 따른다.
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.prepare_gpu_data --archive vit_clahe_colab.zip
+.\.venv\Scripts\python.exe -m scripts.prepare_gpu_data
 ```
 
-이미 원본 영상을 `data/raw/images/`에 복사했다면 `--archive`를 생략한다. 분할은 `experiments/splits/train.csv`, `val.csv`에 고정돼 있다. 해시·영상 수·양성 수·환자 중복·영상 경로를 확인하며, 다른 분할이 이미 있으면 덮어쓰지 않고 중단한다. ZIP과 추출 영상을 함께 보관하면 영상만 약 17GB가 필요하며, Python 환경·모델·결과용 추가 공간도 필요하다.
+이 명령은 Git에 저장된 train/val 목록을 설치하고 해시·영상 수·양성 수·환자 중복·영상 경로를 확인한다. 학습·검증에는20,948장, 테스트까지 포함하면37,673장이 필요하다. 다른 분할이 이미 있으면 덮어쓰지 않고 중단한다. 과거 코드가 들어 있는 전달 ZIP을 저장소에 풀지 않는다.
 
 ## 4. Jupyter에서 실행
 

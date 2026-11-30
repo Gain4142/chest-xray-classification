@@ -98,6 +98,6 @@ python -m scripts.summarize_portfolio
 | [04_Results.ipynb](notebooks/04_Results.ipynb) | 27회 실험 → 최종 평가 → 한계 |
 | [METHODS](docs/METHODS.md) / [RESULTS](docs/RESULTS.md) | 실험 방법 / 결과 해석 |
 
-원본 데이터·가중치·전송 ZIP·전체 영상별 예측은 Git에서 제외한다. 공개 저장소에는 코드, 고정 분할, 실행 설정·학습 기록, 집계 지표와 대표 그림을 보관한다. 이전 예비 실험 문서는 [문서 안내](docs/README.md)에서 구분했다.
+원본 데이터·가중치·전송 ZIP·전체 영상별 예측은 Git에서 제외한다. 공개 저장소에는 코드, 고정 분할, 실행 설정·학습 기록, 집계 지표와 대표 그림을 보관한다. 현재 문서와 코드의 역할은 [문서 안내](docs/README.md)에서 확인할 수 있다. 과거 CPU·Colab 예비 실험 파일은 정리했다.
 
 이 프로젝트는 연구·포트폴리오 목적이며 임상 사용을 검증한 모델이 아니다.

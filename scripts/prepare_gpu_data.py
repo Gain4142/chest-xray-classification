@@ -48,7 +48,7 @@ def prepare(config_path, archive=None):
                     print(f'Prepared {number}/{len(names)} images', flush=True)
     missing = [name for name in sorted(names) if not (image_dir / name).is_file()]
     if missing:
-        raise FileNotFoundError(f'{len(missing)} images missing. Supply --archive <vit_clahe_colab.zip> or copy images into {image_dir}. Examples: {missing[:3]}')
+        raise FileNotFoundError(f'{len(missing)} images missing. Supply --archive <images.zip> or copy images into {image_dir}. Examples: {missing[:3]}')
     print(f'Checked fixed splits and {len(names)} image paths. No test data used.', flush=True)
     return config
 

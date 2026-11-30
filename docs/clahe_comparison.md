@@ -34,7 +34,7 @@ CLAHE 설정: OpenCV 4.13.0, clipLimit=2.0, tileGridSize=(8,8). 이는 사전 �
 - `scripts/compare_preprocessing.py`: 비교 재현 코드.
 - `outputs/figures/preprocessing/clahe_comparison.png`: 비교 그림.
 - `outputs/metrics/preprocessing/`: 표본, 픽셀 통계, 검증 기록.
-- `requirements.txt`: opencv-python-headless==4.13.0.92 추가.
+- `requirements-gpu-common.txt`: 현재 OpenCV 실행 의존성.
 
 ## 출처
 데이터 제공: NIH Clinical Center. https://nihcc.app.box.com/v/ChestXray-NIHCC

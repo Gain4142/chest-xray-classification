@@ -21,8 +21,8 @@ class ExperimentConfigTests(unittest.TestCase):
         self.path.write_text(yaml.safe_dump(config), encoding='utf-8')
         return validate_training(load_config(self.path))
 
-    def test_shipped_configs_load_and_keep_fixed_cohort(self):
-        example = validate_training(load_config(ROOT/'experiments/vit_lr_example.yaml'))
+    def test_learning_rate_change_keeps_fixed_cohort(self):
+        example = self.write({**self.config, 'lr':0.0001})
         self.assertEqual(self.config['epochs'], 8)
         self.assertEqual(example['lr'], 0.0001)
         self.assertEqual(example['data'], self.config['data'])
@@ -58,9 +58,12 @@ class ExperimentConfigTests(unittest.TestCase):
         path = self.path.with_suffix('.json')
         path.write_text(json.dumps(self.config), encoding='utf-8')
         self.assertEqual(validate_training(load_config(path)), self.config)
-        legacy = validate_training(load_config(ROOT/'experiments/baseline_comparison.json'))
-        self.assertEqual(legacy['optimizer'], 'adam')
-        self.assertIsNone(legacy['pos_weight'])
+        defaults = {key:value for key,value in self.config.items()
+                    if key not in ('optimizer','pos_weight')}
+        path.write_text(json.dumps(defaults), encoding='utf-8')
+        loaded = validate_training(load_config(path))
+        self.assertEqual(loaded['optimizer'], 'adam')
+        self.assertIsNone(loaded['pos_weight'])
 
 
 if __name__ == '__main__':

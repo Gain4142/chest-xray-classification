@@ -23,11 +23,11 @@ inspect_dataset, summarize_metadata, make_patient_splits, prepare_active_dataset
 download_selected_images, finalize_image_qc, deduplicate_manifests,
 preview_vit_batch, preview_preprocessing, compare_preprocessing, preview_augmentation
 
-예비 기록 재현용 도구: 현재 학습·최종 결과 경로에서는 사용하지 않음
-src/threshold_analysis.py, gradcam.py, extend_training.py: 과거 후보 경로에 맞춘 도구
-scripts/analyze_vit_errors.py, benchmark_cpu.py, make_cpu_pilot.py,
-download_qc_pilot.py, plot_baseline_history.py: 과거 모델·CPU 예비 실험
-scripts/package_colab.py, package_local_gpu.py, archive_colab_results.py,
-verify_colab_results.py: 과거 Colab/전송 묶음 작업
+보고서 생성
+reports/build_final_report.py: 저장된 결과로 PDF·Markdown 생성
+reports/build_editable_report.py: 제목·본문·표를 편집할 수 있는 Word 생성
 
-예비 도구는 최종 결과 문서에서 실행 경로로 안내하지 않는다. 원본·백업을 삭제하지 않고 재현 맥락을 보존했다.
+정리 결과
+현재 실행에 쓰지 않는 CPU/Colab 예비 도구와 구형 모델 분석 코드는 제거했다.
+학습 설정은 params.yaml 하나로 관리하며 테스트용 설정은 tests 내부에서 임시 생성한다.
+데이터 원본·활성 분할·27회 본 실험 기록·최종 평가·보고서·주요 가중치 백업은 유지한다.
