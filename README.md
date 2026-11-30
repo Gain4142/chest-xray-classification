@@ -6,6 +6,8 @@ NIH ChestX-ray14에서 환자 단위로 데이터를 분리하고 DenseNet-121�
 
 **최종 설정은 Frozen ViT + CLAHE + BCE `pos_weight=3`이다. 테스트 AUROC는 0.6734, AP는 0.0230이었다. 민감도는 93.81%였지만 특이도는 19.88%에 그쳐, 선별 보조의 거짓 양성 부담이 큰 결과였다.**
 
+**[최종 평가 보고서 PDF](reports/CXR_Final_Evaluation_Report.pdf)** · [보고서 원고](reports/final_report.md)
+
 ## 프로젝트에서 다룬 문제
 
 - 반복 촬영 환자가 학습·평가에 섞이지 않도록 환자 단위 분할과 중복 검사를 수행했다.

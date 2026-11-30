@@ -2,6 +2,8 @@
 
 현재 최종 결과는 아래 순서로 읽는다.
 
+제출용 결과물: [최종 평가 보고서 PDF](../reports/CXR_Final_Evaluation_Report.pdf), [보고서 원고](../reports/final_report.md).
+
 1. [프로젝트 요약](../README.md): 목적,27회 비교,최종 테스트,핵심 한계
 2. [METHODS](METHODS.md): 데이터·분할·입력·학습 범위·선택·평가 규칙
 3. [RESULTS](RESULTS.md): 비교와 학습 곡선,최종 테스트,확률 보정·하위그룹·오류·설명 분석

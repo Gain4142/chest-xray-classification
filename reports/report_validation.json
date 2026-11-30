@@ -1,0 +1,23 @@
+{
+  "pages": 10,
+  "required_items": 8,
+  "metrics_checked_against_existing_results": true,
+  "korean_text_extraction": true,
+  "local_links_checked": true,
+  "visually_reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "pdf_sha256": "75e227ee9b71830bc37a2ad073ec6b73baea250fd0e205833ef36f3afcb947f8",
+  "external_validation": false,
+  "equipment_subgroups": false,
+  "actual_calibration_applied": false
+}

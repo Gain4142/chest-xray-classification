@@ -4,3 +4,4 @@ outputs/reports/** -text whitespace=cr-at-eol
 *.cmd text eol=crlf
 *.py text eol=lf
 *.ipynb text eol=lf
+*.pdf binary

@@ -1,0 +1,58 @@
+{
+  "required_items": [
+    [
+      "1",
+      "데이터 분할",
+      "완료",
+      "환자 단위 분할, 각 집합의 환자·영상 수와 양성 비율"
+    ],
+    [
+      "2",
+      "AUROC와 AUPRC",
+      "완료",
+      "환자 단위 1,000회 부트스트랩 95% 신뢰구간"
+    ],
+    [
+      "3",
+      "운영점 성능",
+      "완료",
+      "고정 임계값의 민감도·특이도·PPV·NPV와 혼동행렬"
+    ],
+    [
+      "4",
+      "임계값 선택 근거",
+      "완료",
+      "검증 민감도 95% 이상에서 가장 높은 임계값"
+    ],
+    [
+      "5",
+      "캘리브레이션",
+      "진단 완료",
+      "신뢰도 도표·ECE·Brier, 실제 보정은 미적용"
+    ],
+    [
+      "6",
+      "하위그룹",
+      "일부 완료",
+      "PA/AP·성별·연령 분석, 장비별 분석은 정보 부족"
+    ],
+    [
+      "7",
+      "외부 검증",
+      "미수행",
+      "다른 기관 데이터 평가 없음"
+    ],
+    [
+      "8",
+      "실패 사례",
+      "완료",
+      "위음성 사례·특징과 Grad-CAM·attention rollout"
+    ]
+  ],
+  "external_validation": false,
+  "equipment_subgroups": false,
+  "actual_calibration_applied": false,
+  "source_checkpoint_sha256": "38634d136f1cb469862d1d76048e4d0dd9a31248f0dd87cf76ba0a61a59cfcfe",
+  "planned_pages": 10,
+  "content_source": "Audited local results; no new inference or model fitting"
+}

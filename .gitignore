@@ -276,3 +276,6 @@ outputs/reports/final_evaluation/diagnostics/test_cases.csv
 outputs/reports/**/*.npz
 outputs/reports/baseline_seed42_8ep/
 outputs/reports/training_diagnostics/
+
+# Internal rendering and source-reference checks
+/tmp/
