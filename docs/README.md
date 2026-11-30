@@ -12,4 +12,4 @@
 
 입력 구현 근거는 [전처리 시각 점검](preprocessing_and_visual_qc.md), [CLAHE 입력 비교](clahe_comparison.md), [약한 증강 시각 점검](augmentation_review.md)에 남아 있다. 증강은 구현·시각 검토했지만 본27회 학습에는 사용하지 않았다.
 
-과거 CPU·Colab 예비 학습 코드, 노트북, 예비 모델 가중치와 당시 결과는 정리했다. 현재 저장소의 본 실험 기록은 `outputs/reports/`의 9개 설정·27회 비교와 최종 평가다.
+본 실험 기록은 `outputs/reports/`에 있으며, 9개 설정·27회 학습 비교와 선택한 최종 모델의 평가 결과를 포함한다.
