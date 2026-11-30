@@ -19,5 +19,26 @@
   "pdf_sha256": "75e227ee9b71830bc37a2ad073ec6b73baea250fd0e205833ef36f3afcb947f8",
   "external_validation": false,
   "equipment_subgroups": false,
-  "actual_calibration_applied": false
+  "actual_calibration_applied": false,
+  "editable_word": {
+    "sha256": "cfc0d3212e1c838025d57e971aa0352d8ca971027f0d33d37f5b74befdb39021",
+    "rendered_pages": 10,
+    "native_title": true,
+    "native_tables": 14,
+    "native_paragraphs": 362,
+    "embedded_figures": 5,
+    "protected": false,
+    "visually_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  }
 }

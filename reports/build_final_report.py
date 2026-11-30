@@ -30,6 +30,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--font-regular',type=Path,default=Path('C:/Windows/Fonts/malgun.ttf'))
     parser.add_argument('--font-bold',type=Path,default=Path('C:/Windows/Fonts/malgunbd.ttf'))
+    parser.add_argument('--export-structure',type=Path,help='Export editable report blocks as JSON')
+    parser.add_argument('--structure-only',action='store_true',help='Do not regenerate PDF/Markdown')
     args = parser.parse_args()
     final = json.loads((BASE/'metrics.json').read_text())
     diagnostic = json.loads((BASE/'diagnostics/diagnostics.json').read_text())
@@ -229,6 +231,11 @@ def main():
         [('확률 보정 지표 설명','https://scikit-learn.org/stable/modules/calibration.html'),('Temperature scaling 원 논문','https://proceedings.mlr.press/v70/guo17a.html')],
     ]))
 
+    if args.export_structure:
+        args.export_structure.parent.mkdir(parents=True,exist_ok=True)
+        args.export_structure.write_text(json.dumps(pages,ensure_ascii=False,indent=2),encoding='utf-8')
+    if args.structure_only:
+        return
     # Use Korean TrueType fonts to preserve rendering and text extraction.
     pdfmetrics.registerFont(TTFont('Malgun',str(args.font_regular)))
     pdfmetrics.registerFont(TTFont('MalgunBold',str(args.font_bold)))
