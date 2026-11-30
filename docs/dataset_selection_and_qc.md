@@ -28,7 +28,7 @@ NIH ChestX-ray14 메타데이터112,120장·30,805명에서 `Pneumonia` 라벨 �
 
 ## 입력 확인과 재현 경로
 
-원본은 `data/raw/images/`, 메타데이터는 `data/raw/Data_Entry_2017.csv`에 둔다. RGB 변환·resize·정규화와 CLAHE 전후의 배치·파일명·라벨 대응은 [ViT 입력 점검](VIT_INPUT_REVIEW.txt)에 기록했다.
+원본은 `data/raw/images/`, 메타데이터는 `data/raw/Data_Entry_2017.csv`에 둔다. RGB 변환·resize·정규화와 CLAHE 전후의 배치·파일명·라벨 대응은 [ViT 입력 점검](vit_input_review.md)에 기록했다.
 
 데이터를 처음부터 재구성하는 도구는 다음 순서다. 기존 활성 분할이 있으면 새 분할로 덮어쓰지 않는다.
 

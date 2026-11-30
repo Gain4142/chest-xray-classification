@@ -24,7 +24,7 @@ CLAHE는 이번 비교에서 꺼져 있다. 좌우·상하 반전, 무작위 Cro
 ## 구현과 사용 상태
 - `src/preprocessing.py`: `build_train_transform()`, `build_eval_transform()` 추가. `augment=False`로 학습 증강을 끌 수 있다.
 - `scripts/preview_augmentation.py`: 반복 증강 시각화, 실제 배치 및 결정성 검사.
-- `notebooks/02_Preprocessing.ipynb`: 전처리 비교에 증강 방법·결과·한계 추가.
+- `notebooks/02_preprocessing.ipynb`: 전처리 비교에 증강 방법·결과·한계 추가.
 - `outputs/figures/augmentation/`: 동일 영상 반복 증강 및 실제 배치 그림.
 - `outputs/metrics/augmentation/`: 표본 목록 및 검사 기록.
 

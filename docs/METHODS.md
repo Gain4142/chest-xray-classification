@@ -20,7 +20,7 @@ NIH ChestX-ray14 원본 메타데이터112,120장·30,805명 중 `Finding Labels
 
 DenseNet-121은 torchvision ImageNet 사전학습 가중치, ViT-B/16은 Hugging Face `google/vit-base-patch16-224`의 revision `3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3`을 사용했다. 모두 단일 로짓 분류층으로 바꿨다. 각 사전학습 모델의 정규화 설정을 유지했다.
 
-ViT는 RGB 변환 후 저장된 ImageProcessor로224×224 resize·정규화한다. CLAHE는 resize 전에 clip limit2.0, tile grid8×8로 적용한다. 모든 정식 비교에서 증강은 껐다. 약한 증강 코드는 시각 검토용으로 구현했으나 본 학습 비교에는 사용하지 않았다. 실제 DataLoader 배치의 파일명·라벨·shape·유한 값·CLAHE 전후를 점검했다. [입력 점검](VIT_INPUT_REVIEW.txt)
+ViT는 RGB 변환 후 저장된 ImageProcessor로224×224 resize·정규화한다. CLAHE는 resize 전에 clip limit2.0, tile grid8×8로 적용한다. 모든 정식 비교에서 증강은 껐다. 약한 증강 코드는 시각 검토용으로 구현했으나 본 학습 비교에는 사용하지 않았다. 실제 DataLoader 배치의 파일명·라벨·shape·유한 값·CLAHE 전후를 점검했다. [입력 점검](vit_input_review.md)
 
 학습 범위는 세 종류다.
 

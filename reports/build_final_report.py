@@ -301,7 +301,7 @@ def main():
         canvas.drawRightString(letter[0]-48,24,f'{doc.page}')
         canvas.drawString(48,24,'NIH ChestX-ray14 내부 평가  ·  2026년 11월 30일')
         canvas.restoreState()
-    target=OUT/'CXR_Final_Evaluation_Report.pdf'
+    target=OUT/'final_evaluation_report.pdf'
     doc=SimpleDocTemplate(str(target),pagesize=letter,rightMargin=48,leftMargin=48,topMargin=47,bottomMargin=42,
         title='흉부 엑스레이 폐렴 라벨 분류 평가 보고서',author='CXR Project',pageCompression=1)
     doc.build(story,onFirstPage=furniture,onLaterPages=furniture)

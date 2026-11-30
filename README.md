@@ -6,7 +6,7 @@ NIH ChestX-ray14에서 환자 단위로 데이터를 분리하고 DenseNet-121�
 
 **최종 설정은 Frozen ViT + CLAHE + BCE `pos_weight=3`이다. 테스트 AUROC는 0.6734, AUPRC는 0.0230이었다. 민감도는 93.81%였지만 특이도는 19.88%에 그쳐, 선별 보조를 가정했을 때 거짓 양성과 재검토 부담이 큰 결과였다.**
 
-**[최종 평가 보고서 PDF](reports/CXR_Final_Evaluation_Report.pdf)** · [편집용 Word](reports/CXR_Final_Evaluation_Report.docx) · [보고서 원고](reports/final_report.md)
+**[최종 평가 보고서 PDF](reports/final_evaluation_report.pdf)** · [편집용 Word](reports/final_evaluation_report.docx) · [보고서 원고](reports/final_report.md)
 
 ## 프로젝트에서 다룬 문제
 
@@ -95,14 +95,14 @@ python -m scripts.run_comparison
 python -m scripts.summarize_portfolio
 ```
 
-실제 본 실험은 RTX 5080 Laptop GPU, WSL2/Linux, Python 3.12.3, PyTorch 2.14.1+cu130, transformers 4.57.6 환경에서 실행했다. [환경·데이터·평가 재현 안내](docs/REPRODUCIBILITY.md), [Windows GPU 설치](docs/GPU_RUN.md)
+실제 본 실험은 RTX 5080 Laptop GPU, WSL2/Linux, Python 3.12.3, PyTorch 2.14.1+cu130, transformers 4.57.6 환경에서 실행했다. [환경·데이터·평가 재현 안내](docs/REPRODUCIBILITY.md)
 
 | 읽는 순서 | 내용 |
 |---|---|
-| [01_EDA.ipynb](notebooks/01_EDA.ipynb) | 라벨·환자·촬영 자세·분할 분석 |
-| [02_Preprocessing.ipynb](notebooks/02_Preprocessing.ipynb) | 전처리·배치·증강 시각 점검 |
-| [03_GPU_Comparison.ipynb](notebooks/03_GPU_Comparison.ipynb) | `params.yaml` 기반 학습 실행 |
-| [04_Results.ipynb](notebooks/04_Results.ipynb) | 27회 실험 → 최종 평가 → 한계 |
+| [01_eda.ipynb](notebooks/01_eda.ipynb) | 라벨·환자·촬영 자세·분할 분석 |
+| [02_preprocessing.ipynb](notebooks/02_preprocessing.ipynb) | 전처리·배치·증강 시각 점검 |
+| [03_gpu_comparison.ipynb](notebooks/03_gpu_comparison.ipynb) | `params.yaml` 기반 학습 실행 |
+| [04_results.ipynb](notebooks/04_results.ipynb) | 27회 실험 → 최종 평가 → 한계 |
 | [METHODS](docs/METHODS.md) / [RESULTS](docs/RESULTS.md) | 실험 방법 / 결과 해석 |
 
 원본 데이터·가중치·전송 ZIP·전체 영상별 예측은 Git에서 제외한다. 공개 저장소에는 코드, 고정 분할, 27회 실험의 실행 설정·학습 기록, 집계 지표와 대표 그림을 보관한다. 현재 문서와 코드의 역할은 [문서 안내](docs/README.md)에서 확인할 수 있다.

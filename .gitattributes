@@ -1,8 +1,9 @@
 # Fixed cohort hashes must survive checkout on Windows and Linux unchanged.
 experiments/splits/*.csv -text whitespace=cr-at-eol
 outputs/reports/** -text whitespace=cr-at-eol
-*.cmd text eol=crlf
 *.py text eol=lf
 *.ipynb text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
 *.pdf binary
 *.docx binary

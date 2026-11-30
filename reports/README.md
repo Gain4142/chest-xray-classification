@@ -1,7 +1,7 @@
 # 최종 평가 보고서
 
-- [제출용 PDF](CXR_Final_Evaluation_Report.pdf): 데이터 분할부터 실패 사례까지8개 평가 항목과27회 실험 비교를 담은10쪽 보고서
-- [편집용 Word](CXR_Final_Evaluation_Report.docx): 제목·본문·표를 직접 수정할 수 있는 문서. 그래프와 사례 그림은 이미지로 포함
+- [제출용 PDF](final_evaluation_report.pdf): 데이터 분할부터 실패 사례까지8개 평가 항목과27회 실험 비교를 담은10쪽 보고서
+- [편집용 Word](final_evaluation_report.docx): 제목·본문·표를 직접 수정할 수 있는 문서. 그래프와 사례 그림은 이미지로 포함
 - [수정 가능한 원고](final_report.md): PDF와 같은 내용을 Markdown으로 저장한 버전
 - [항목별 수행 범위](report_coverage.json): 외부 검증·장비별 분석 등 미수행 범위 포함
 

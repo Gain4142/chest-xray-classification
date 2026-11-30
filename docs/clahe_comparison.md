@@ -30,11 +30,11 @@ CLAHE 설정: OpenCV 4.13.0, clipLimit=2.0, tileGridSize=(8,8). 이는 사전 �
 다음 단계는 약한 학습 증강의 시각화와 학습·평가 변환 구분이다.
 
 ## 산출물
-- `notebooks/02_Preprocessing.ipynb`: 방법·비교 그림·결과·한계. 코드 셀 3개 실행 완료.
+- `notebooks/02_preprocessing.ipynb`: 방법·비교 그림·결과·한계. 코드 셀 3개 실행 완료.
 - `scripts/compare_preprocessing.py`: 비교 재현 코드.
 - `outputs/figures/preprocessing/clahe_comparison.png`: 비교 그림.
 - `outputs/metrics/preprocessing/`: 표본, 픽셀 통계, 검증 기록.
-- `requirements-gpu-common.txt`: 현재 OpenCV 실행 의존성.
+- `requirements.txt`: 현재 OpenCV 실행 의존성.
 
 ## 출처
 데이터 제공: NIH Clinical Center. https://nihcc.app.box.com/v/ChestXray-NIHCC

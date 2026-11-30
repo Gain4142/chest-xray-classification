@@ -13,7 +13,7 @@ from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT/'reports/CXR_Final_Evaluation_Report.docx'
+TARGET = ROOT/'reports/final_evaluation_report.docx'
 
 
 def font(run,size=11,bold=False):

@@ -9,11 +9,25 @@ python -m pip install pandas numpy matplotlib
 python -m scripts.summarize_portfolio
 ```
 
-`notebooks/04_Results.ipynb`은 저장된 CSV·그림을 읽는 결과 노트북이다. 학습이나 모델 선택을 다시 수행하지 않는다. 최종 CI·하위그룹·설명 그림은 저장된 결과이며 전체 재계산에는 별도 입력이 필요하다.
+`notebooks/04_results.ipynb`은 저장된 CSV·그림을 읽는 결과 노트북이다. 학습이나 모델 선택을 다시 수행하지 않는다. 최종 CI·하위그룹·설명 그림은 저장된 결과이며 전체 재계산에는 별도 입력이 필요하다.
 
 ## 학습 환경과 데이터
 
-실제 본 실험: RTX5080 Laptop GPU(약16GB), WSL2/Linux, Python3.12.3, torch2.14.1+cu130, torchvision0.29.1+cu130, transformers4.57.6. 각 실행의 `runtime.json`과 `environment.txt`를 보존했다. Windows 네이티브 설치 도구도 제공하지만 실제27회가 실행된 환경과 구분한다. [Windows 설치 안내](GPU_RUN.md)
+실제 본 실험은 RTX 5080 Laptop GPU(약 16GB), WSL2/Linux, Python 3.12.3, PyTorch 2.14.1+cu130, torchvision 0.29.1+cu130, transformers 4.57.6 환경에서 실행했다. 각 실행의 `runtime.json`과 `environment.txt`를 보존했다. 아래 설치·실행 안내는 WSL2/Linux를 기준으로 한다.
+
+저장소를 복제한 뒤 Python 3.12 가상환경을 만들고, 본 실험에서 사용한 CUDA 패키지와 공통 의존성을 설치한다. WSL2에서 GPU를 사용할 수 있는 NVIDIA 드라이버와 Python 3.12가 준비되어 있어야 한다.
+
+```bash
+git clone https://github.com/Gain4142/chest-xray-classification.git
+cd chest-xray-classification
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu130
+python -m pip install -r requirements.txt
+python -m scripts.check_gpu
+python -m ipykernel install --user --name cxr-gpu --display-name "CXR GPU"
+```
 
 원본 영상과 메타데이터는 [NIH 배포](https://nihcc.app.box.com/v/ChestXray-NIHCC)에서 준비한다. 저장소는 원본 데이터·가중치를 재배포하지 않는다.
 
@@ -28,15 +42,19 @@ experiments/splits/test.csv
 원본 영상은 학습4,076장, 검증16,872장, 테스트16,725장에 해당하는 파일이 필요하다. 학습·검증만 전송한 ZIP에는 테스트 영상이 없을 수 있다.
 
 ```bash
-python -m pip install -r requirements-gpu-common.txt
-python -m scripts.check_gpu
 python -m scripts.prepare_gpu_data
 python -m scripts.preview_vit_batch
 python -m scripts.run_comparison --smoke
 python -m scripts.run_comparison
 ```
 
-먼저 환경에 맞는 CUDA torch/torchvision을 설치해야 한다. 새 환경에서 전체 학습을 다시 실행한 검증은 아직 하지 않았다. `params.yaml`은 최종 레시피를 담는다. 새로운 결과 경로가 필요하면 `experiment_id`를 바꾼다. 설정·소스가 기존 실행과 다르면 runner가 해당 폴더에 이어 쓰지 않고 중단한다.
+새 환경에서 전체 학습을 다시 실행한 검증은 아직 하지 않았다. `params.yaml`은 최종 학습 설정을 담는다. 새로운 결과 경로가 필요하면 `experiment_id`를 바꾼다. 설정·소스가 기존 실행과 다르면 runner가 해당 폴더에 이어 쓰지 않고 중단한다.
+
+Jupyter를 사용하려면 저장소 루트에서 `python -m jupyterlab`을 실행하고 `notebooks/03_gpu_comparison.ipynb`을 연다. 커널은 **CXR GPU**를 선택하고, 입력 배치 확인 → 소량 실행 점검 → 본 학습 순서로 진행한다. GPU 컴퓨터는 학습 중 절전하거나 종료하지 않는다.
+
+완료된 실행은 다시 학습하지 않으며, 중단된 실행은 마지막 완료 에포크의 `last.pt`에서 이어간다. 실행 결과는 `outputs/models/<experiment_id>/`에 저장된다. `best.pt`, `last.pt`, `history.csv`, `config.json`, `completed.json`, `params.resolved.yaml`과 실행 환경·소스 기록을 함께 보관한다. 첫 에포크 저장 전에 중단되면 재개할 체크포인트가 없다.
+
+코드 갱신은 실행이 끝난 뒤 `git pull --ff-only`로 진행한다. 의존성이 변경되면 다시 설치하고 Jupyter 커널을 재시작한다. 학습 조건을 바꾸는 새 실험은 `params.yaml`의 `experiment_id`도 바꿔 기존 결과와 구분한다.
 
 다른 실험은 `params.yaml`에서 모델·`vit_training`·`scheduler`·`lr`·`clahe`·`pos_weight`를 바꾼다. 실제 과거 설정은 `outputs/reports/*/records/`의 실행별 `config.json`·`params.resolved.yaml`에 남아 있다. 과거 기록은 입력 설정으로 수정하지 않는다.
 

@@ -250,18 +250,13 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
-# Large Colab transfer bundles
-outputs/colab/*.zip
 # Local transfer bundles, execution snapshots, machine-specific administration
 *.zip
 outputs/archive/
 outputs/transfer/
-outputs/colab/*.jpg
-outputs/colab/completion_and_shutdown.md
 outputs/metrics/artifact_cleanup_*.json
 outputs/metrics/experiment_inventory.json
 outputs/metrics/baseline_comparison/
-setup_gpu.log
 
 # Local detailed predictions and machine-specific transfer/audit records
 outputs/reports/**/records/**/predictions.csv
@@ -274,8 +269,6 @@ outputs/reports/**/verification.json
 outputs/reports/final_evaluation/bootstrap_samples.csv
 outputs/reports/final_evaluation/diagnostics/test_cases.csv
 outputs/reports/**/*.npz
-outputs/reports/baseline_seed42_8ep/
-outputs/reports/training_diagnostics/
 
 # Internal rendering and source-reference checks
 /tmp/
