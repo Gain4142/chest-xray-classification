@@ -1,0 +1,37 @@
+optimizer: adam
+weight_decay: 0.0
+pos_weight: null
+device: cuda
+output_root: /workspace/outputs/models
+scheduler: warmup_cosine
+warmup_ratio: 0.1
+llrd_decay: 0.75
+experiment_id: vit_frozen_warmcos_8ep_ap_v1
+models:
+- vit
+seeds:
+- 42
+- 123
+- 2026
+epochs: 8
+batch_size: 8
+vit_training: frozen
+lr: 0.001
+clahe: false
+augmentation: false
+selection_metric: auprc
+threads: 4
+data:
+  train:
+    path: data/processed/reduced_train_full_eval_qc/train.csv
+    sha256: f4020ca425c70190afc548345f2de6804165a9553cae494ff5aaa15c05f147fe
+    images: 4076
+    positive_images: 1019
+    source: experiments/splits/train.csv
+  val:
+    path: data/processed/reduced_train_full_eval_qc/val.csv
+    sha256: cb6e843d9fc5abdf6591f342a4db7ae952c13786bca04e192a5a43b77c0552d2
+    images: 16872
+    positive_images: 218
+    source: experiments/splits/val.csv
+smoke: false

@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-30",
+  "unit_tests": {
+    "command": "python -m unittest discover -s tests",
+    "passed": 14
+  },
+  "compiled_analysis_scripts": 5,
+  "results_notebook": {
+    "path": "notebooks/04_Results.ipynb",
+    "cells": 15,
+    "executed_without_cell_errors": true
+  },
+  "experiment_record_audit": {
+    "runs": 27,
+    "settings": 9,
+    "source_file_hashes_checked_against_git_index": 81,
+    "summary_reproduced_from_exported_index_without_images_or_weights": true
+  },
+  "explanation_checks": {
+    "cases": 12,
+    "checkpoint_sha256_verified": true,
+    "gradcam_score_max_absolute_difference": 6.556510925292969e-07,
+    "rollout_head_invariance_verified": true
+  },
+  "publication_checks": {
+    "current_document_local_links": true,
+    "raw_images_weights_archives_full_predictions_excluded": true,
+    "secret_pattern_scan": true,
+    "max_file_below_50MB": true
+  },
+  "limits": "No fresh complete GPU retraining, external validation, actual probability calibration or full-backbone randomization was performed."
+}

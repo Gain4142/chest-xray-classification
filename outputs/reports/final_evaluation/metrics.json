@@ -1,0 +1,94 @@
+{
+  "model": "Frozen ViT + CLAHE + BCE pos_weight=3",
+  "seed": 123,
+  "checkpoint_epoch": 8,
+  "checkpoint_sha256": "38634d136f1cb469862d1d76048e4d0dd9a31248f0dd87cf76ba0a61a59cfcfe",
+  "threshold": 0.28858962655067444,
+  "images": 16725,
+  "patients": 4621,
+  "positive_images": 194,
+  "prevalence": 0.011599402092675635,
+  "confusion_matrix": {
+    "tn": 3287,
+    "fp": 13244,
+    "fn": 12,
+    "tp": 182
+  },
+  "test_metrics": {
+    "auroc": {
+      "value": 0.6733927572502022,
+      "ci95_low": 0.6346059952457009,
+      "ci95_high": 0.7121551359941993
+    },
+    "average_precision": {
+      "value": 0.022954187475695314,
+      "ci95_low": 0.018148488909716803,
+      "ci95_high": 0.031138697023310655
+    },
+    "sensitivity": {
+      "value": 0.9381443298969072,
+      "ci95_low": 0.899495257351848,
+      "ci95_high": 0.9698589674563293
+    },
+    "specificity": {
+      "value": 0.1988385457625068,
+      "ci95_low": 0.18728282920255088,
+      "ci95_high": 0.2111748413587228
+    },
+    "ppv": {
+      "value": 0.013555787278415016,
+      "ci95_low": 0.011429417796249921,
+      "ci95_high": 0.0157180209828185
+    },
+    "npv": {
+      "value": 0.9963625341012428,
+      "ci95_low": 0.9942596016289518,
+      "ci95_high": 0.9984298323243288
+    },
+    "f1": {
+      "value": 0.02672540381791483,
+      "ci95_low": 0.02257599148637924,
+      "ci95_high": 0.030913919260497833
+    },
+    "positive_call_rate": {
+      "value": 0.8027503736920777,
+      "ci95_low": 0.790430987103711,
+      "ci95_high": 0.8143895514538021
+    }
+  },
+  "validation": {
+    "split": "val",
+    "checkpoint_epoch": 8,
+    "manifest_sha256": "cb6e843d9fc5abdf6591f342a4db7ae952c13786bca04e192a5a43b77c0552d2",
+    "images": 16872,
+    "patients": 4621,
+    "positive_images": 218,
+    "auroc": 0.7325308518878016,
+    "average_precision": 0.03444518556187382,
+    "seconds": 824.4175723890075,
+    "operating_point": {
+      "auroc": 0.7325308518878016,
+      "average_precision": 0.03444518556187382,
+      "sensitivity": 0.9541284403669725,
+      "specificity": 0.21058004083103157,
+      "ppv": 0.015574691126918757,
+      "npv": 0.9971566676144441,
+      "f1": 0.030649082737788255,
+      "positive_call_rate": 0.7915481270744429
+    }
+  },
+  "bootstrap": {
+    "unit": "patient",
+    "requested_replicates": 1000,
+    "valid_replicates": 1000,
+    "seed": 42,
+    "method": "unstratified patient-cluster percentile bootstrap",
+    "scope": "Image-level metrics with patient clustering; checkpoint and validation threshold fixed. Does not include training, model-selection or threshold-selection uncertainty."
+  },
+  "audit": {
+    "fixed_manifests_match": true,
+    "patient_splits_disjoint": true,
+    "reported_metrics_reproduced": true,
+    "validation_threshold_reproduced": true
+  }
+}

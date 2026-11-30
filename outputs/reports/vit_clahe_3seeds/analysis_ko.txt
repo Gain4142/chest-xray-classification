@@ -1,0 +1,12 @@
+ViT CLAHE 3시드 비교 결과
+
+기본 ViT: AUROC 0.717329 ± 0.002424, AP 0.031427 ± 0.000665
+CLAHE ViT: 아래 summary.json에 원본 수치의 평균과 표본 표준편차 기록.
+세 시드 모두 CLAHE 적용 시 AUROC와 AP가 상승했다.
+동일 데이터 분할, 모델/사전학습 revision, epochs, batch, lr, optimizer, 학습 범위, 선택 기준을 확인했다.
+CLAHE: clip_limit=2.0, tile_grid_size=(8,8).
+최종 평가 후보: CLAHE 적용 frozen ViT. 최종 checkpoint/seed 선택 원칙을 확정한 뒤 검증에서 임계값을 정하고 테스트를 평가한다.
+표준편차는 학습 시드 간 변동이며 환자 단위 신뢰구간이나 통계적 유의성 검정이 아니다.
+현재 데이터/학습 조건에 한정한 결과이며, CLAHE의 일반적 우월성을 뜻하지 않는다.
+Best가 7/8/8에포크이므로 수렴 완료를 단정할 수 없다.
+가중치는 이 ZIP에 없으며, 새 Best 재로드 및 별도 백업은 필요하다.

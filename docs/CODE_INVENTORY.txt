@@ -1,0 +1,33 @@
+현재 코드 역할 (2026-11-30)
+
+학습 설정의 단일 입력: params.yaml. 실행별 config.json/params.resolved.yaml은 결과 기록이다.
+
+현재 학습 경로
+src/dataset.py, preprocessing.py: 영상·라벨 및 입력 변환
+src/model.py, vit_model.py: DenseNet/ViT, 학습 범위, 공유 ViT 입력
+src/optimization.py, experiment_config.py: LLRD·scheduler, 설정 검증
+src/train.py: 학습·Best·resume
+scripts/prepare_gpu_data.py, check_gpu.py, run_comparison.py: 데이터·환경·반복 실행
+
+최종 결과와 해석
+src/evaluate.py: 고정 체크포인트의 val/test 예측
+scripts/analyze_final_predictions.py: 예측·체크포인트·분할 대조 및 환자 bootstrap
+scripts/analyze_final_diagnostics.py: 확률 보정 상태·하위그룹·오류 사례
+scripts/visualize_final_vit.py: 최종12장 층별 Grad-CAM·분류층 무작위화
+scripts/attention_rollout_final.py: 동일12장 rollout·Grad-CAM 비교
+scripts/summarize_portfolio.py: 27회 기록 대조·전체 비교표와 학습 곡선
+notebooks/04_Results.ipynb: 집계와 그림을 읽는 최종 결과 노트북
+
+데이터 재현·입력 확인
+inspect_dataset, summarize_metadata, make_patient_splits, prepare_active_dataset,
+download_selected_images, finalize_image_qc, deduplicate_manifests,
+preview_vit_batch, preview_preprocessing, compare_preprocessing, preview_augmentation
+
+예비 기록 재현용 도구: 현재 학습·최종 결과 경로에서는 사용하지 않음
+src/threshold_analysis.py, gradcam.py, extend_training.py: 과거 후보 경로에 맞춘 도구
+scripts/analyze_vit_errors.py, benchmark_cpu.py, make_cpu_pilot.py,
+download_qc_pilot.py, plot_baseline_history.py: 과거 모델·CPU 예비 실험
+scripts/package_colab.py, package_local_gpu.py, archive_colab_results.py,
+verify_colab_results.py: 과거 Colab/전송 묶음 작업
+
+예비 도구는 최종 결과 문서에서 실행 경로로 안내하지 않는다. 원본·백업을 삭제하지 않고 재현 맥락을 보존했다.

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "selected",
+    "peak_lr": 0.001,
+    "parameters": 769,
+    "parameter_names": [
+      "network.classifier.weight",
+      "network.classifier.bias"
+    ]
+  }
+]

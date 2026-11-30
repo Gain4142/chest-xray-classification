@@ -1,0 +1,9 @@
+{
+  "state": "completed",
+  "experiments": [
+    "vit_lastblock_warmcos_8ep_ap_v1",
+    "vit_llrd_constant_8ep_ap_v1",
+    "vit_llrd_warmcos_8ep_ap_v1"
+  ],
+  "updated_at_utc": "2026-11-29T10:09:47.274554+00:00"
+}

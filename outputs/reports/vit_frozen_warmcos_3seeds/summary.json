@@ -1,0 +1,30 @@
+{
+  "constant": {
+    "val_auroc": {
+      "mean": 0.7173288855493478,
+      "sd": 0.0024244415351129906
+    },
+    "val_average_precision": {
+      "mean": 0.031426588710264686,
+      "sd": 0.0006646351136821183
+    },
+    "training_and_validation_minutes": {
+      "mean": 98.07091344634999,
+      "sd": 1.6060281426275207
+    }
+  },
+  "warmup_cosine": {
+    "val_auroc": {
+      "mean": 0.7129694255707733,
+      "sd": 0.0018564832922206805
+    },
+    "val_average_precision": {
+      "mean": 0.0300076489629462,
+      "sd": 0.0004402203245611457
+    },
+    "training_and_validation_minutes": {
+      "mean": 129.82588868380572,
+      "sd": 1.8512354414949208
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "User-reported final test evaluation output; prediction CSV transfer pending",
+  "metrics": {
+    "split": "test",
+    "checkpoint_epoch": 8,
+    "manifest_sha256": "5e3a5c67ba908f8cae9a56f2983d400b3fd5026885b36db36cde1dba935b2911",
+    "images": 16725,
+    "patients": 4621,
+    "positive_images": 194,
+    "auroc": 0.6733927572502022,
+    "average_precision": 0.022954187475695314,
+    "seconds": 749.8984670399805
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "train_manifest_sha256": "f4020ca425c70190afc548345f2de6804165a9553cae494ff5aaa15c05f147fe",
+  "processor": "google/vit-base-patch16-224",
+  "revision": "3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3",
+  "batch_shape": [
+    8,
+    3,
+    224,
+    224
+  ],
+  "both_clahe_conditions_checked": true,
+  "actual_loader_labels_match_manifest": true,
+  "caller_torch_rng_unchanged": true,
+  "scope": "Input/label wiring only, not clinical diagnosis. No validation/test images.",
+  "samples": [
+    {
+      "image": "00015799_020.png",
+      "patient": "15799",
+      "source_label": 0,
+      "sha256": "524a7ba3af8ed6d1fa7cc9787853168ff57109deefd8a184db24e7cc029e9d5e"
+    },
+    {
+      "image": "00002245_000.png",
+      "patient": "2245",
+      "source_label": 0,
+      "sha256": "c7b09bb665e6d37db1e20393e0f9ea3cf361b221efa9802c42ec07447005a75c"
+    },
+    {
+      "image": "00012604_002.png",
+      "patient": "12604",
+      "source_label": 0,
+      "sha256": "ac34d6a2f1ec714de26c483708c25d8622fa9abf08fe18156bc822cd943ed733"
+    },
+    {
+      "image": "00013305_008.png",
+      "patient": "13305",
+      "source_label": 0,
+      "sha256": "8d4aad71c7df10e3b75123dec91e9f189cc2ec5c7cf1f59c58bb675f6c83d7e5"
+    },
+    {
+      "image": "00014234_000.png",
+      "patient": "14234",
+      "source_label": 1,
+      "sha256": "f94fcff045a1aa4b6ff757ca75255ae59a1ceeff57c8da52493a1300f0b3e1fc"
+    },
+    {
+      "image": "00013249_034.png",
+      "patient": "13249",
+      "source_label": 1,
+      "sha256": "cc17a5c6f70037bc47d03c86f52bedbb7b53c902e0ce1f25a0cb664ab4b7ae84"
+    },
+    {
+      "image": "00012942_008.png",
+      "patient": "12942",
+      "source_label": 1,
+      "sha256": "088af5bde3cd3bcf7f9aa3c58a4480697f1bc18ab0dd7f42f37231b1cad1102e"
+    },
+    {
+      "image": "00000915_005.png",
+      "patient": "915",
+      "source_label": 1,
+      "sha256": "583761cabe99c4c2c1bb8e48e6d7a298349ef3eae24c6937406be952e2fb5ffc"
+    }
+  ]
+}

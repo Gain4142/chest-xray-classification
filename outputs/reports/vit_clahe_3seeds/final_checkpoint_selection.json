@@ -1,0 +1,15 @@
+{
+  "archive": "C:\\Users\\qud46\\Downloads\\vit_clahe_3seeds_best_backup.zip",
+  "crc_passed": true,
+  "all_hashes_verified": true,
+  "reload_verified_from_remote_report": true,
+  "selected": {
+    "run": "vit_seed123",
+    "best_epoch": 8,
+    "val_auprc": 0.03430943630283526,
+    "sha256": "d89b7b30edf7a3b23871322dc70cb7616d16dbdf6db022c0860a1d7b2c8136f4",
+    "reload_passed": true
+  },
+  "selection_rule": "Highest validation AP among completed CLAHE runs; no test metrics used",
+  "remote_checkpoint": "/workspace/outputs/models/vit_frozen_clahe_8ep_ap_v1/vit_seed123/best.pt"
+}

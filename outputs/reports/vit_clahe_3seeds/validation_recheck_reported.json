@@ -1,0 +1,17 @@
+{
+  "source": "User-reported rerun output after evaluation alignment",
+  "metrics": {
+    "split": "val",
+    "checkpoint_epoch": 8,
+    "manifest_sha256": "cb6e843d9fc5abdf6591f342a4db7ae952c13786bca04e192a5a43b77c0552d2",
+    "images": 16872,
+    "patients": 4621,
+    "positive_images": 218,
+    "auroc": 0.7317571446042113,
+    "average_precision": 0.03430943630283526,
+    "seconds": 753.9106090609857
+  },
+  "exact_match_with_training_best": true,
+  "old_threshold_invalidated": true,
+  "final_model_pending_additional_experiments": true
+}

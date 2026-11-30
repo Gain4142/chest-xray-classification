@@ -262,3 +262,17 @@ outputs/metrics/artifact_cleanup_*.json
 outputs/metrics/experiment_inventory.json
 outputs/metrics/baseline_comparison/
 setup_gpu.log
+
+# Local detailed predictions and machine-specific transfer/audit records
+outputs/reports/**/records/**/predictions.csv
+outputs/reports/**/source_snapshot/
+outputs/reports/**/invocations/
+outputs/reports/**/invocation.json
+outputs/reports/**/execution_manifest.json
+outputs/reports/**/backup_verification.json
+outputs/reports/**/verification.json
+outputs/reports/final_evaluation/bootstrap_samples.csv
+outputs/reports/final_evaluation/diagnostics/test_cases.csv
+outputs/reports/**/*.npz
+outputs/reports/baseline_seed42_8ep/
+outputs/reports/training_diagnostics/

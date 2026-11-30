@@ -1,0 +1,15 @@
+{
+  "source": "User-reported final validation output",
+  "metrics": {
+    "split": "val",
+    "checkpoint_epoch": 8,
+    "manifest_sha256": "cb6e843d9fc5abdf6591f342a4db7ae952c13786bca04e192a5a43b77c0552d2",
+    "images": 16872,
+    "patients": 4621,
+    "positive_images": 218,
+    "auroc": 0.7325308518878016,
+    "average_precision": 0.03444518556187382,
+    "seconds": 824.4175723890075
+  },
+  "exact_match_with_training_best": true
+}

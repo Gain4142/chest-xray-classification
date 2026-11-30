@@ -1,148 +1,101 @@
-# Chest X-ray Pneumonia Label Classification
+# 흉부 X-ray 폐렴 라벨 분류: DenseNet과 ViT 비교
 
-> **GPU 실행 안내:** Windows 11 / RTX 5080 Laptop GPU에서 저장소를 받아 실행하려면 [GPU 실행 가이드](docs/GPU_RUN.md)를 참고하세요. `setup_windows_rtx50.cmd` → `start_jupyter.cmd` → `notebooks/03_GPU_Comparison.ipynb` 순서입니다. 하이퍼파라미터는 [params.yaml](params.yaml)에서 수정합니다. 기본 비교는 두 모델 각각 8에포크·seed 42·검증 AUPRC 기준 저장입니다. 아래의 기존 진행 기록과 최종 결과 설명은 실험 완료 후 정리합니다.
+**흉부 X-ray의 폐렴 라벨 분류 모델을 비교·개선하고, 선별 보조를 가정했을 때의 성능과 한계를 평가한다.**
 
-A reproducible ChestX-ray14 project covering dataset inspection, patient-disjoint sampling, preprocessing experiments, and planned model evaluation.
+NIH ChestX-ray14에서 환자 단위로 데이터를 분리하고 DenseNet-121과 ViT-B/16을 비교했다. 이후 학습 범위, 학습률 스케줄, CLAHE, 양성 손실 가중치를 바꾼 **9개 설정·27회 학습**을 세 시드로 평가했다. 최종 모델은 검증 평균 AP를 기준으로 선택하고, 고정한 체크포인트와 임계값으로 테스트했다.
 
-**Current status:** data preparation and initial exploratory analysis are complete for the selected cohort. A DenseNet-121 model definition and CPU timing check are available. The first three-epoch baseline training run was launched on 2026-10-30 after a train-only execution check. The three-epoch run completed; best validation AUROC was 0.6849 and average precision was 0.02372 (epoch 3). Final test evaluation remains pending.
+**최종 설정은 Frozen ViT + CLAHE + BCE `pos_weight=3`이다. 테스트 AUROC는 0.6734, AP는 0.0230이었다. 민감도는 93.81%였지만 특이도는 19.88%에 그쳐, 선별 보조의 거짓 양성 부담이 큰 결과였다.**
 
-## Data and prediction target
+## 프로젝트에서 다룬 문제
 
-Data provider: **NIH Clinical Center**. Metadata contains 112,120 images from 30,805 patients, including 1,431 images (1.276%) with a `Pneumonia` label.
+- 반복 촬영 환자가 학습·평가에 섞이지 않도록 환자 단위 분할과 중복 검사를 수행했다.
+- 희귀 양성 데이터에서 정확도 대신 **Average Precision(AP)**을 주 모델 선택 지표로 사용했다. 이 저장소의 AUPRC 표기는 `average_precision_score`를 뜻하며 사다리꼴 적분값과 구분한다.
+- 동일한 분할과 시드로 모델·학습 전략을 비교하고, 개선되지 않은 설정도 함께 기록했다.
+- 환자 단위 부트스트랩, 확률 보정 상태, PA/AP 등 하위그룹, 오류 사례와 설명 시각화로 평균 성능 밖의 한계를 확인했다.
 
-- [Original NIH distribution](https://nihcc.app.box.com/v/ChestXray-NIHCC)
-- [Kaggle distribution used by this project](https://www.kaggle.com/datasets/nih-chest-xrays/data)
-- Wang et al. (2017), *ChestX-ray8: Hospital-scale Chest X-ray Database and Benchmarks on Weakly-Supervised Classification and Localization of Common Thorax Diseases*, CVPR. [Paper](https://arxiv.org/abs/1705.02315)
+## 데이터와 실험 설계
 
-The binary target is **presence or absence of the `Pneumonia` metadata label**. A negative label does not establish normality or exclude pneumonia clinically. Labels originate from radiology-report processing; this project does not independently validate their clinical correctness.
+데이터는 [NIH ChestX-ray14](https://nihcc.app.box.com/v/ChestXray-NIHCC)의 `Pneumonia` 메타데이터 라벨을 사용했다. **음성은 해당 라벨이 없다는 뜻이며 정상 확진을 의미하지 않는다.** 보고서에서 추출된 라벨의 임상적 정확성을 별도로 검증하지 않았다.
 
-## Data preparation and quality checks
-
-Patients were assigned to a custom approximately 70/15/15 train/validation/test split, stratified by whether a patient has any Pneumonia-labeled image (seed 42). This is **not the NIH official split**.
-
-For CPU feasibility, the training cohort retains all 1,019 positive images and randomly selects 3,057 negative images (1:3). The original full validation and test cohorts are retained, subject to exact-pixel deduplication. Training prevalence is therefore deliberately changed; model scores must not be interpreted as calibrated population disease risks.
-
-All 37,679 selected original PNGs passed CRC and full image-decode checks. Images are 1024 x 1024; 37,514 are grayscale L and 165 are RGBA. Their total size is 15.13 GB.
-
-File-byte hashes found no duplicates. **Decoded-pixel hashes identified six duplicate pairs, including one validation/test pair with different patient IDs.** A fixed pre-training rule retained test before validation before train, then filename order. Six entries were excluded from modeling manifests; raw files and exclusion records were preserved.
-
-| Active cohort | Patients | Images | Pneumonia-label images | Duplicate entries excluded |
+| 분할 | 환자 수 | 영상 수 | 양성 영상 | 양성 비율 |
 |---|---:|---:|---:|---:|
-| Train | 2,858 | 4,076 | 1,019 | 0 |
-| Validation | 4,621 | 16,872 | 218 | 3 |
-| Test | 4,621 | 16,725 | 194 | 3 |
-| Total | 12,100 | 37,673 | 1,431 | 6 |
+| 학습 | 2,858 | 4,076 | 1,019 | 25.00% |
+| 검증 | 4,621 | 16,872 | 218 | 1.29% |
+| 테스트 | 4,621 | 16,725 | 194 | 1.16% |
 
-Active manifests: `data/processed/reduced_train_full_eval_qc/{train,val,test}.csv`.
-Pairwise patient overlaps and remaining exact-pixel duplicates are zero. Near-duplicate detection and comprehensive visual/clinical review remain incomplete.
+사용자 정의 환자 단위 약 70/15/15 분할이며 NIH 공식 분할과 다르다. 학습 음성만 줄여 1:3 비율로 구성했고, 검증·테스트는 원래 분할을 유지했다. 학습 전 고정한 규칙으로 픽셀 중복 6개를 제외했다. 분할 간 환자 중복과 남은 정확한 픽셀 중복은 0개다. [데이터·학습 방법](docs/METHODS.md)
 
-## Exploratory analysis
+## 실험 비교와 선택
 
-[01_EDA.ipynb](notebooks/01_EDA.ipynb) contains executed metadata analysis, class distributions, repeated-patient structure, PA/AP comparison, and split checks.
+모든 본 비교는 **8에포크, batch 8, Adam, 증강 끔, seed 42·123·2026**이다. 각 실행에서 검증 AP가 가장 높은 에포크를 저장하고, 세 시드 평균 AP로 설정을 비교했다. 아래 ±는 시드 간 표본 표준편차이며 신뢰구간이 아니다.
 
-- An always-negative rule achieves 98.72% accuracy while detecting no positive images.
-- Patient image counts range up to 184; 13,302 patients have multiple images.
-- AP and PA positive-label rates are 1.788% and 0.936%. This is an observational association, not evidence of causality or model reliance on view position.
-- A separate image-level 80/20 split demonstrates overlap of 8,028 patients. This temporary comparison split is not used for model training or evaluation.
+| 설정 | 검증 AP 평균 ± SD | 검증 AUROC 평균 |
+|---|---:|---:|
+| DenseNet 동결·고정 LR | 0.024824 ± 0.000989 | 0.687010 |
+| ViT 동결·고정 LR | 0.031427 ± 0.000665 | 0.717329 |
+| ViT 마지막 블록·고정 LR | 0.030150 ± 0.000810 | 0.713380 |
+| ViT 동결·warmup/cosine | 0.030008 ± 0.000440 | 0.712969 |
+| ViT 마지막 블록·warmup/cosine | 0.029668 ± 0.000835 | 0.716774 |
+| ViT LLRD·고정 LR | 0.033110 ± 0.001397 | 0.729804 |
+| ViT LLRD·warmup/cosine | 0.033403 ± 0.002375 | 0.718563 |
+| ViT 동결·CLAHE | 0.033490 ± 0.000813 | 0.729475 |
+| **ViT 동결·CLAHE·pos_weight=3** | **0.033745 ± 0.000751** | **0.730926** |
 
-![PA/AP metadata comparison](outputs/figures/eda/pa_ap_comparison.png)
+![27회 실험 비교](outputs/reports/portfolio/experiment_comparison.png)
 
-## Preprocessing and experiment plan
+ViT가 DenseNet보다 높은 AP를 보여 후속 모델로 선택했다. LLRD가 분류층 학습 기준선보다 높은 평균 AP를 보였지만, 전체 설정에서는 동결 ViT에 CLAHE와 양성 가중치를 적용한 결과가 가장 높았다. CLAHE 위에 `pos_weight=3`을 더한 평균 AP 증가는 **0.000255**로 작다. 통계적으로 우월하다고 주장하지 않으며, 모든 조합을 탐색한 결과도 아니다. [실험별 해석과 곡선](docs/RESULTS.md)
 
-The first baseline uses **RGB conversion, 224 x 224 bilinear resizing, tensor conversion, and ImageNet normalization**. CLAHE and random augmentation are disabled for the baseline. Original image files are not overwritten.
+## 최종 테스트 결과
 
-[02_Preprocessing.ipynb](notebooks/02_Preprocessing.ipynb) records train-only visual comparisons, actual DataLoader inputs, normalized batch statistics, and deterministic evaluation checks. Optional implementations are available for:
+선택한 설정 안에서 **seed123·epoch8** 체크포인트를 검증 AP로 선택했다. 검증 민감도 95% 이상을 만족하는 가장 높은 임계값 **0.2885896266**을 고정했다. 이는 선별 보조를 가정한 실험 운영점이며 임상 지침에서 정한 기준이 아니다.
 
-- CLAHE: clip limit 2.0, tile grid 8 x 8, applied before resizing.
-- Weak augmentation: rotation within +/-5 degrees (probability 0.5), brightness/contrast factors within 0.9-1.1 (joint application probability 0.5). No flips or random crops are configured. Rotation can introduce black borders and remove small edge regions.
+| 테스트 지표 | 값 | 환자 단위 95% CI |
+|---|---:|---:|
+| AUROC | 0.6734 | 0.6346–0.7122 |
+| AP | 0.0230 | 0.0181–0.0311 |
+| 민감도 | 93.81% | 89.95–96.99% |
+| 특이도 | 19.88% | 18.73–21.12% |
+| PPV | 1.36% | 1.14–1.57% |
+| NPV | 99.64% | 99.43–99.84% |
 
-| Planned experiment | Augmentation | CLAHE | Status |
-|---|---|---|---|
-| B0: baseline | Off | Off | 3 epochs complete; val AUROC 0.6849 |
-| A1: augmentation comparison | On, train only | Off | Not trained |
-| C1: CLAHE comparison | Off | On, all cohorts | Not trained |
+TP 182 / FN 12 / FP 13,244 / TN 3,287. 전체 영상의 **80.28%를 양성으로 분류**했다. 양성을 대부분 찾았지만 거짓 양성이 많아 업무 부담을 줄이는 선별 도구로서의 유용성은 제한적이다. 테스트를 보고 임계값을 재조정하지 않았다.
 
-Keep cohort assignments and other training conditions consistent across comparisons. Use validation results for method/checkpoint/threshold selection, then reserve test predictions for final evaluation after choices are fixed. Do not select methods by test performance. No improvement from CLAHE or augmentation has been established.
+CI는 환자 4,621명을 복원 추출하는 1,000회 부트스트랩으로 계산한 영상 단위 지표의 구간이다. 학습·모델 선택·임계값 선택의 불확실성은 포함하지 않는다.
 
-## Model preparation and CPU timing
+![테스트 ROC·PR·혼동행렬](outputs/reports/final_evaluation/test_performance.png)
 
-Prepared model: torchvision DenseNet-121 with ImageNet-1K pretrained weights, frozen feature extractor and BatchNorm statistics, and a new single-logit classifier. The prepared loss is `BCEWithLogitsLoss`; the timing check used Adam and updated only the 1,025 classifier parameters.
+## 해석과 한계
 
-A train-only 32-image timing check (batch 8, four CPU threads) gives rough estimates of 6.7 minutes per training pass, 19.5 minutes for full validation inference, and 19.3 minutes for full test inference. These are extrapolations, not measured full-run durations or accuracy results. The transient timing model was discarded. [Timing details](docs/baseline_cpu_benchmark.md).
+- **확률 보정:** 평균 테스트 점수 44.09%에 비해 실제 양성 비율은 1.16%였다. 현재 출력을 실제 질병 확률로 해석할 수 없다. 사후 보정은 적용하지 않았다.
+- **하위그룹:** 동일 임계값에서 AP 촬영 민감도 98.10%, PA 88.76%였다. 놓친 양성 12장 중 10장이 PA였다. 환자 구성·양성 비율 차이가 있으며 하위그룹 차이의 유의성은 검정하지 않았다.
+- **오류 설명:** Grad-CAM에서 폐 내부 외 목·어깨·표식·경계도 강조됐다. 층별 지도와 attention rollout이 일관되게 일치하지 않았다. 병변 위치에 근거한 판단은 입증하지 못했다.
+- **평가 범위:** 단일 데이터셋 내부 분할, 학습 음성 축소, 세 시드, 검증셋 반복 사용이라는 제한이 있다. 외부 데이터 평가·전문의 검토·병변 위치 정답 대조는 수행하지 않았다. 근접 중복 전체 검사는 미완료다.
 
-The training entry point is implemented in `src/train.py`; see [baseline training](docs/baseline_training.md). A 32-image train-only execution check passed, including frozen-backbone checks and checkpoint reload. The first three-epoch B0 run completed on 2026-10-30 in 89.7 minutes. Best validation AUROC was 0.6849; average precision was 0.02372. [Learning curves](outputs/figures/training/B0_learning_curves.png) and [epoch records](outputs/metrics/training/B0_history.csv) are available. `src/evaluate.py` evaluates the selected ViT checkpoint on a fixed validation or test cohort and saves AUROC, average precision, and local per-image scores. ViT training is implemented and passed a 32-image execution check. Full ViT training, model comparisons, and Grad-CAM/error analysis are future work.
+[확률 보정·하위그룹·오류 및 설명 분석](docs/RESULTS.md#최종-모델의-진단과-설명)
 
-## Vision Transformer setup
+## 실행과 결과 확인
 
-The ViT uses the pretrained Hugging Face `google/vit-base-patch16-224` checkpoint and its image processor. The processor converts RGB inputs to normalized 224 x 224 tensors. A new one-logit head predicts the same binary label as the DenseNet model. Training uses BCEWithLogitsLoss and Adam. The default ViT setting updates the classifier only to match the DenseNet training scope. Adding `--vit-last-block` also trains the final encoder block and final LayerNorm and changes the default learning rate from 0.001 to 0.0001. Both settings use the same active train and validation manifests as DenseNet.
+학습 설정의 단일 입력은 [params.yaml](params.yaml)이다. 현재 파일은 최종 선택 설정을 담고 있으며 **자동으로 학습을 시작하지 않는다.** 새 실험은 `experiment_id`를 바꿔 기존 결과와 구분한다.
 
-Run the 32-image execution check with a fresh run name:
-
-```powershell
-.\.venv\Scripts\python.exe -m src.train --model vit --vit-last-block --smoke --epochs 1 --batch-size 4 --run-name ViT_smoke
+```bash
+# 데이터·GPU 환경 준비 후 소량 실행 점검
+python -m scripts.run_comparison --smoke
+# 같은 설정으로 세 시드 본 학습
+python -m scripts.run_comparison
+# 저장된 27회 기록만으로 비교표·곡선 재생성 (영상·가중치 불필요)
+python -m scripts.summarize_portfolio
 ```
 
-The check uses only training images for both passes. Its metrics measure execution on that sample. The first check confirmed that the intended layers updated, frozen parameters stayed fixed, and reloading the checkpoint reproduced the same logits. A full run uses the complete training and validation manifests and selects the best checkpoint by validation AUROC.
+실제 본 실험은 RTX 5080 Laptop GPU, WSL2/Linux, Python 3.12.3, PyTorch 2.14.1+cu130, transformers 4.57.6 환경에서 실행했다. [환경·데이터·평가 재현 안내](docs/REPRODUCIBILITY.md), [Windows GPU 설치](docs/GPU_RUN.md)
 
-## Reproduction
+| 읽는 순서 | 내용 |
+|---|---|
+| [01_EDA.ipynb](notebooks/01_EDA.ipynb) | 라벨·환자·촬영 자세·분할 분석 |
+| [02_Preprocessing.ipynb](notebooks/02_Preprocessing.ipynb) | 전처리·배치·증강 시각 점검 |
+| [03_GPU_Comparison.ipynb](notebooks/03_GPU_Comparison.ipynb) | `params.yaml` 기반 학습 실행 |
+| [04_Results.ipynb](notebooks/04_Results.ipynb) | 27회 실험 → 최종 평가 → 한계 |
+| [METHODS](docs/METHODS.md) / [RESULTS](docs/RESULTS.md) | 실험 방법 / 결과 해석 |
 
-The recorded environment is Windows, Python 3.13.7, PyTorch 2.15.0+cpu and torchvision 0.29.2+cpu. The CPU is an Intel i5-1340P with approximately 16 GB RAM. `requirements.txt` records the current Windows environment, including OpenCV. Fresh installation on another environment has not been verified.
+원본 데이터·가중치·전송 ZIP·전체 영상별 예측은 Git에서 제외한다. 공개 저장소에는 코드, 고정 분할, 실행 설정·학습 기록, 집계 지표와 대표 그림을 보관한다. 이전 예비 실험 문서는 [문서 안내](docs/README.md)에서 구분했다.
 
-Run commands from the repository root. For a new Windows environment:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch==2.15.0+cpu torchvision==0.29.2+cpu --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Raw data, generated manifests, model weights and the virtual environment are excluded from Git. Obtain `Data_Entry_2017.csv` from the linked distribution and place it under `data/raw/`. Cohort construction and image acquisition for a new data directory follow this order:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\inspect_dataset.py
-.\.venv\Scripts\python.exe scripts\summarize_metadata.py
-.\.venv\Scripts\python.exe scripts\make_patient_splits.py
-.\.venv\Scripts\python.exe scripts\prepare_active_dataset.py
-.\.venv\Scripts\python.exe scripts\download_selected_images.py
-.\.venv\Scripts\python.exe scripts\finalize_image_qc.py
-.\.venv\Scripts\python.exe scripts\deduplicate_manifests.py
-```
-
-The downloader resumes verified files and retrieves selected ZIP byte ranges without saving the full archive. Remote availability and release changes can affect reproduction. Source CSV and parent-manifest SHA-256 values are recorded in reports. Existing split directories are protected against silent replacement; do not delete or regenerate evaluation cohorts to try different model results. `prepare_active_dataset.py` verifies matching existing manifests before reuse.
-
-For an already prepared data directory, open the two notebooks with the project `.venv` kernel, or reproduce the visual checks:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\preview_preprocessing.py
-.\.venv\Scripts\python.exe scripts\compare_preprocessing.py
-.\.venv\Scripts\python.exe scripts\preview_augmentation.py
-```
-
-Detailed tables and checks are in `outputs/metrics/`; figures are in `outputs/figures/`. Metadata summarization writes its generated report under `outputs/metrics/dataset_qc/`, preserving the cumulative QC document.
-
-## Repository structure
-
-```text
-notebooks/       Executed EDA and preprocessing/augmentation review
-scripts/         Metadata inspection, cohort preparation, downloads and QC
-src/             Dataset, transforms and model definition; training/evaluation placeholders
-outputs/figures/  Visual results
-outputs/metrics/  Summary tables, integrity checks and exclusion records
-outputs/models/  Local cached weights and future checkpoints (ignored)
-docs/            Methods, limitations, timing and project-progress records
-data/            Locally acquired originals and generated manifests (ignored)
-```
-
-Historical CPU-pilot manifests and scripts are retained for provenance; their reduced validation/test cohorts are not the active evaluation plan. The active paths are specified above and in `outputs/metrics/dataset_qc/active_dataset_plan.json`.
-
-## Progress and limitations
-
-- Completed: environment setup, dataset selection, EDA, selected-file integrity checks, exact-pixel deduplication, active patient-disjoint manifests, preprocessing/augmentation implementation and sample review.
-- Prepared: first model definition and train-only CPU timing.
-- Completed: first three-epoch frozen-backbone DenseNet baseline training and learning-curve review.
-- Pending: validation-based experiment comparison, final test metrics, patient-level uncertainty estimates, subgroup/error analysis and interpretability.
-- Not established: clinical label correctness, external validity, near-duplicate absence, preprocessing benefit or model performance.
-
-Planned evaluation includes AUROC, AUPRC and threshold-based sensitivity/specificity, with uncertainty assessed at patient level. Internal split performance alone will not establish clinical applicability.
-
-This project is intended for research and portfolio development. No model has been validated for clinical use.
+이 프로젝트는 연구·포트폴리오 목적이며 임상 사용을 검증한 모델이 아니다.

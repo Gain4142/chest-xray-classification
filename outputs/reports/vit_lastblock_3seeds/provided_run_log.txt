@@ -1,0 +1,269 @@
+Checked fixed splits and 20948 image paths. No test data used.
+RUN /opt/venv/bin/python -u -m src.train --model vit --epochs 8 --batch-size 8 --lr 3e-05 --threads 4 --seed 123 --optimizer adam --weight-decay 0.0 --selection-metric auprc --device cuda --run-name vit_seed123 --output-root /workspace/outputs/models/vit_lastblock_lr3e5_8ep_ap_v1 --vit-last-block
+Some weights of ViTForImageClassification were not initialized from the model checkpoint at google/vit-base-patch16-224 and are newly initialized because the shapes did not match:
+- classifier.bias: found shape torch.Size([1000]) in the checkpoint and torch.Size([1]) in the model instantiated
+- classifier.weight: found shape torch.Size([1000, 768]) in the checkpoint and torch.Size([1, 768]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Epoch 1/8: training 4076 images
+  batch 100/510
+  batch 200/510
+  batch 300/510
+  batch 400/510
+  batch 500/510
+Epoch 1: evaluating 16872 images
+  batch 100/2109
+  batch 200/2109
+  batch 300/2109
+  batch 400/2109
+  batch 500/2109
+  batch 600/2109
+  batch 700/2109
+  batch 800/2109
+  batch 900/2109
+  batch 1000/2109
+  batch 1100/2109
+  batch 1200/2109
+  batch 1300/2109
+  batch 1400/2109
+  batch 1500/2109
+  batch 1600/2109
+  batch 1700/2109
+  batch 1800/2109
+  batch 1900/2109
+  batch 2000/2109
+  batch 2100/2109
+{"epoch": 1, "seconds": 892.6276177490072, "train_loss": 0.5510678880494289, "train_auroc": 0.6002799925395246, "train_auprc": 0.3274454205800223, "train_images": 4076, "val_loss": 0.29312547709971254, "val_auroc": 0.6847255749231801, "val_auprc": 0.02540509684684971, "val_images": 16872}
+Epoch 2/8: training 4076 images
+  batch 100/510
+  batch 200/510
+  batch 100/2109
+  batch 200/2109
+  batch 300/2109
+  batch 400/2109
+  batch 500/2109
+  batch 600/2109
+  batch 700/2109
+  batch 800/2109
+  batch 900/2109
+  batch 1000/2109
+  batch 1100/2109
+  batch 1200/2109
+  batch 1300/2109
+  batch 1400/2109
+  batch 1500/2109
+  batch 1600/2109
+  batch 1700/2109
+  batch 1800/2109
+  batch 1900/2109
+  batch 2000/2109
+  batch 2100/2109
+{"epoch": 1, "seconds": 1004.3672729200043, "train_loss": 0.5493689074717514, "train_auroc": 0.6024166932309669, "train_auprc": 0.33217601081170267, "train_images": 4076, "val_loss": 0.31949619062848994, "val_auroc": 0.6929752391634156, "val_auprc": 0.025033381704899122, "val_images": 16872}
+Epoch 2/8: training 4076 images
+  batch 100/510
+  batch 200/510
+  batch 300/510
+  batch 400/510
+  batch 500/510
+Epoch 2: evaluating 16872 images
+  batch 100/2109
+  batch 200/2109
+  batch 300/2109
+  batch 400/2109
+  batch 500/2109
+  batch 600/2109
+  batch 700/2109
+  batch 800/2109
+  batch 900/2109
+  batch 1000/2109
+  batch 1100/2109
+  batch 1200/2109
+  batch 1300/2109
+  batch 1400/2109
+  batch 1500/2109
+  batch 1600/2109
+  batch 1700/2109
+  batch 1800/2109
+  batch 1900/2109
+  batch 2000/2109
+  batch 2100/2109
+{"epoch": 2, "seconds": 986.8315258470102, "train_loss": 0.5275015000681648, "train_auroc": 0.6711199990497846, "train_auprc": 0.40722824867089336, "train_images": 4076, "val_loss": 0.2804846100300734, "val_auroc": 0.7033123155249366, "val_auprc": 0.026197669005329695, "val_images": 16872}
+Epoch 3/8: training 4076 images
+  batch 100/510
+  batch 200/510
+  batch 300/510
+  batch 400/510
+  batch 500/510
+Epoch 3: evaluating 16872 images
+  batch 100/2109
+  batch 200/2109
+  batch 300/2109
+  batch 400/2109
+  batch 500/2109
+  batch 600/2109
+  batch 700/2109
+  batch 800/2109
+  batch 900/2109
+  batch 1000/2109
+  batch 1100/2109
+  batch 1200/2109
+  batch 1300/2109
+  batch 1400/2109
+  batch 1500/2109
+  batch 1600/2109
+  batch 1700/2109
+  batch 1800/2109
+  batch 1900/2109
+  batch 2000/2109
+  batch 2100/2109
+{"epoch": 3, "seconds": 692.6013864880078, "train_loss": 0.513805827080209, "train_auroc": 0.7011745754446993, "train_auprc": 0.4410311457816489, "train_images": 4076, "val_loss": 0.34484616251933514, "val_auroc": 0.7104924513272288, "val_auprc": 0.028327265112034632, "val_images": 16872}
+Epoch 4/8: training 4076 images
+  batch 100/510
+  batch 200/510
+  batch 300/510
+  batch 400/510
+  batch 500/510
+Epoch 4: evaluating 16872 images
+  batch 100/2109
+  batch 200/2109
+  batch 300/2109
+  batch 400/2109
+  batch 500/2109
+  batch 600/2109
+  batch 700/2109
+  batch 800/2109
+  batch 900/2109
+  batch 1000/2109
+  batch 1100/2109
+  batch 1200/2109
+  batch 1300/2109
+  batch 1400/2109
+  batch 1500/2109
+  batch 1600/2109
+  batch 1700/2109
+  batch 1800/2109
+  batch 1900/2109
+  batch 2000/2109
+  batch 2100/2109
+{"epoch": 4, "seconds": 693.5664048049948, "train_loss": 0.5034454504395374, "train_auroc": 0.7196870837791481, "train_auprc": 0.4670400485129347, "train_images": 4076, "val_loss": 0.25955672542338915, "val_auroc": 0.7161629076630349, "val_auprc": 0.030085143924866352, "val_images": 16872}
+Epoch 5/8: training 4076 images
+  batch 100/510
+  batch 200/510
+  batch 300/510
+  batch 400/510
+  batch 500/510
+Epoch 5: evaluating 16872 images
+  batch 100/2109
+  batch 200/2109
+  batch 300/2109
+  batch 400/2109
+  batch 500/2109
+  batch 600/2109
+  batch 700/2109
+  batch 800/2109
+  batch 900/2109
+  batch 1000/2109
+  batch 1100/2109
+  batch 1200/2109
+  batch 1300/2109
+  batch 1400/2109
+  batch 1500/2109
+  batch 1600/2109
+  batch 1700/2109
+  batch 1800/2109
+  batch 1900/2109
+  batch 2000/2109
+  batch 2100/2109
+{"epoch": 5, "seconds": 690.4147436200001, "train_loss": 0.49111817296049665, "train_auroc": 0.7402476916345407, "train_auprc": 0.49590831102308486, "train_images": 4076, "val_loss": 0.281545920005168, "val_auroc": 0.7128069626494118, "val_auprc": 0.03001730007456412, "val_images": 16872}
+Epoch 6/8: training 4076 images
+  batch 100/510
+  batch 200/510
+  batch 300/510
+  batch 400/510
+  batch 500/510
+Epoch 6: evaluating 16872 images
+  batch 100/2109
+  batch 200/2109
+  batch 300/2109
+  batch 400/2109
+  batch 500/2109
+  batch 600/2109
+  batch 700/2109
+  batch 800/2109
+  batch 900/2109
+  batch 1000/2109
+  batch 1100/2109
+  batch 1200/2109
+  batch 1300/2109
+  batch 1400/2109
+  batch 1500/2109
+  batch 1600/2109
+  batch 1700/2109
+  batch 1800/2109
+  batch 1900/2109
+  batch 2000/2109
+  batch 2100/2109
+{"epoch": 6, "seconds": 687.4224962430017, "train_loss": 0.4677706811361388, "train_auroc": 0.7716109008973436, "train_auprc": 0.5632982959606001, "train_images": 4076, "val_loss": 0.25849200288454693, "val_auroc": 0.7081410312204248, "val_auprc": 0.03048439859355676, "val_images": 16872}
+Epoch 7/8: training 4076 images
+  batch 100/510
+  batch 200/510
+  batch 300/510
+  batch 400/510
+  batch 500/510
+Epoch 7: evaluating 16872 images
+  batch 100/2109
+  batch 200/2109
+  batch 300/2109
+  batch 400/2109
+  batch 500/2109
+  batch 600/2109
+  batch 700/2109
+  batch 800/2109
+  batch 900/2109
+  batch 1000/2109
+  batch 1100/2109
+  batch 1200/2109
+  batch 1300/2109
+  batch 1400/2109
+  batch 1500/2109
+  batch 1600/2109
+  batch 1700/2109
+  batch 1800/2109
+  batch 1900/2109
+  batch 2000/2109
+  batch 2100/2109
+{"epoch": 7, "seconds": 685.8442752159899, "train_loss": 0.4485164063016613, "train_auroc": 0.7972484200260473, "train_auprc": 0.6039493456624434, "train_images": 4076, "val_loss": 0.33656830844748015, "val_auroc": 0.6927178417064859, "val_auprc": 0.027364801779025574, "val_images": 16872}
+Epoch 8/8: training 4076 images
+  batch 100/510
+  batch 200/510
+  batch 300/510
+  batch 400/510
+  batch 500/510
+Epoch 8: evaluating 16872 images
+  batch 100/2109
+  batch 200/2109
+  batch 300/2109
+  batch 400/2109
+  batch 500/2109
+  batch 600/2109
+  batch 700/2109
+  batch 800/2109
+  batch 900/2109
+  batch 1000/2109
+  batch 1100/2109
+  batch 1200/2109
+  batch 1300/2109
+  batch 1400/2109
+  batch 1500/2109
+  batch 1600/2109
+  batch 1700/2109
+  batch 1800/2109
+  batch 1900/2109
+  batch 2000/2109
+  batch 2100/2109
+{"epoch": 8, "seconds": 688.1488255739969, "train_loss": 0.41660698033116167, "train_auroc": 0.8300770798081463, "train_auprc": 0.6675868974070116, "train_images": 4076, "val_loss": 0.2416124358638987, "val_auroc": 0.6937460543407485, "val_auprc": 0.02753859754906233, "val_images": 16872}
+Completed: /workspace/outputs/models/vit_lastblock_lr3e5_8ep_ap_v1/vit_seed2026
+model  seed  best_epoch  val_auroc  val_average_precision  training_and_validation_minutes  smoke_metrics_are_not_validation
+  vit    42           7   0.714692               0.029226                       114.684861                             False
+  vit   123           8   0.717306               0.030738                       120.912240                             False
+  vit  2026           6   0.708141               0.030484                       102.153282                             False
+Saved and verified results: /workspace/outputs/models/vit_lastblock_lr3e5_8ep_ap_v1

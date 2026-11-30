@@ -1,0 +1,300 @@
+[
+  {
+    "name": "embeddings",
+    "peak_lr": 7.127179205417633e-07,
+    "parameters": 742656,
+    "parameter_names": [
+      "network.vit.embeddings.cls_token",
+      "network.vit.embeddings.position_embeddings",
+      "network.vit.embeddings.patch_embeddings.projection.weight",
+      "network.vit.embeddings.patch_embeddings.projection.bias"
+    ]
+  },
+  {
+    "name": "block_0",
+    "peak_lr": 9.502905607223511e-07,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.0.attention.attention.query.weight",
+      "network.vit.encoder.layer.0.attention.attention.query.bias",
+      "network.vit.encoder.layer.0.attention.attention.key.weight",
+      "network.vit.encoder.layer.0.attention.attention.key.bias",
+      "network.vit.encoder.layer.0.attention.attention.value.weight",
+      "network.vit.encoder.layer.0.attention.attention.value.bias",
+      "network.vit.encoder.layer.0.attention.output.dense.weight",
+      "network.vit.encoder.layer.0.attention.output.dense.bias",
+      "network.vit.encoder.layer.0.intermediate.dense.weight",
+      "network.vit.encoder.layer.0.intermediate.dense.bias",
+      "network.vit.encoder.layer.0.output.dense.weight",
+      "network.vit.encoder.layer.0.output.dense.bias",
+      "network.vit.encoder.layer.0.layernorm_before.weight",
+      "network.vit.encoder.layer.0.layernorm_before.bias",
+      "network.vit.encoder.layer.0.layernorm_after.weight",
+      "network.vit.encoder.layer.0.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_1",
+    "peak_lr": 1.2670540809631349e-06,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.1.attention.attention.query.weight",
+      "network.vit.encoder.layer.1.attention.attention.query.bias",
+      "network.vit.encoder.layer.1.attention.attention.key.weight",
+      "network.vit.encoder.layer.1.attention.attention.key.bias",
+      "network.vit.encoder.layer.1.attention.attention.value.weight",
+      "network.vit.encoder.layer.1.attention.attention.value.bias",
+      "network.vit.encoder.layer.1.attention.output.dense.weight",
+      "network.vit.encoder.layer.1.attention.output.dense.bias",
+      "network.vit.encoder.layer.1.intermediate.dense.weight",
+      "network.vit.encoder.layer.1.intermediate.dense.bias",
+      "network.vit.encoder.layer.1.output.dense.weight",
+      "network.vit.encoder.layer.1.output.dense.bias",
+      "network.vit.encoder.layer.1.layernorm_before.weight",
+      "network.vit.encoder.layer.1.layernorm_before.bias",
+      "network.vit.encoder.layer.1.layernorm_after.weight",
+      "network.vit.encoder.layer.1.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_2",
+    "peak_lr": 1.6894054412841798e-06,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.2.attention.attention.query.weight",
+      "network.vit.encoder.layer.2.attention.attention.query.bias",
+      "network.vit.encoder.layer.2.attention.attention.key.weight",
+      "network.vit.encoder.layer.2.attention.attention.key.bias",
+      "network.vit.encoder.layer.2.attention.attention.value.weight",
+      "network.vit.encoder.layer.2.attention.attention.value.bias",
+      "network.vit.encoder.layer.2.attention.output.dense.weight",
+      "network.vit.encoder.layer.2.attention.output.dense.bias",
+      "network.vit.encoder.layer.2.intermediate.dense.weight",
+      "network.vit.encoder.layer.2.intermediate.dense.bias",
+      "network.vit.encoder.layer.2.output.dense.weight",
+      "network.vit.encoder.layer.2.output.dense.bias",
+      "network.vit.encoder.layer.2.layernorm_before.weight",
+      "network.vit.encoder.layer.2.layernorm_before.bias",
+      "network.vit.encoder.layer.2.layernorm_after.weight",
+      "network.vit.encoder.layer.2.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_3",
+    "peak_lr": 2.2525405883789065e-06,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.3.attention.attention.query.weight",
+      "network.vit.encoder.layer.3.attention.attention.query.bias",
+      "network.vit.encoder.layer.3.attention.attention.key.weight",
+      "network.vit.encoder.layer.3.attention.attention.key.bias",
+      "network.vit.encoder.layer.3.attention.attention.value.weight",
+      "network.vit.encoder.layer.3.attention.attention.value.bias",
+      "network.vit.encoder.layer.3.attention.output.dense.weight",
+      "network.vit.encoder.layer.3.attention.output.dense.bias",
+      "network.vit.encoder.layer.3.intermediate.dense.weight",
+      "network.vit.encoder.layer.3.intermediate.dense.bias",
+      "network.vit.encoder.layer.3.output.dense.weight",
+      "network.vit.encoder.layer.3.output.dense.bias",
+      "network.vit.encoder.layer.3.layernorm_before.weight",
+      "network.vit.encoder.layer.3.layernorm_before.bias",
+      "network.vit.encoder.layer.3.layernorm_after.weight",
+      "network.vit.encoder.layer.3.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_4",
+    "peak_lr": 3.003387451171875e-06,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.4.attention.attention.query.weight",
+      "network.vit.encoder.layer.4.attention.attention.query.bias",
+      "network.vit.encoder.layer.4.attention.attention.key.weight",
+      "network.vit.encoder.layer.4.attention.attention.key.bias",
+      "network.vit.encoder.layer.4.attention.attention.value.weight",
+      "network.vit.encoder.layer.4.attention.attention.value.bias",
+      "network.vit.encoder.layer.4.attention.output.dense.weight",
+      "network.vit.encoder.layer.4.attention.output.dense.bias",
+      "network.vit.encoder.layer.4.intermediate.dense.weight",
+      "network.vit.encoder.layer.4.intermediate.dense.bias",
+      "network.vit.encoder.layer.4.output.dense.weight",
+      "network.vit.encoder.layer.4.output.dense.bias",
+      "network.vit.encoder.layer.4.layernorm_before.weight",
+      "network.vit.encoder.layer.4.layernorm_before.bias",
+      "network.vit.encoder.layer.4.layernorm_after.weight",
+      "network.vit.encoder.layer.4.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_5",
+    "peak_lr": 4.0045166015625e-06,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.5.attention.attention.query.weight",
+      "network.vit.encoder.layer.5.attention.attention.query.bias",
+      "network.vit.encoder.layer.5.attention.attention.key.weight",
+      "network.vit.encoder.layer.5.attention.attention.key.bias",
+      "network.vit.encoder.layer.5.attention.attention.value.weight",
+      "network.vit.encoder.layer.5.attention.attention.value.bias",
+      "network.vit.encoder.layer.5.attention.output.dense.weight",
+      "network.vit.encoder.layer.5.attention.output.dense.bias",
+      "network.vit.encoder.layer.5.intermediate.dense.weight",
+      "network.vit.encoder.layer.5.intermediate.dense.bias",
+      "network.vit.encoder.layer.5.output.dense.weight",
+      "network.vit.encoder.layer.5.output.dense.bias",
+      "network.vit.encoder.layer.5.layernorm_before.weight",
+      "network.vit.encoder.layer.5.layernorm_before.bias",
+      "network.vit.encoder.layer.5.layernorm_after.weight",
+      "network.vit.encoder.layer.5.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_6",
+    "peak_lr": 5.33935546875e-06,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.6.attention.attention.query.weight",
+      "network.vit.encoder.layer.6.attention.attention.query.bias",
+      "network.vit.encoder.layer.6.attention.attention.key.weight",
+      "network.vit.encoder.layer.6.attention.attention.key.bias",
+      "network.vit.encoder.layer.6.attention.attention.value.weight",
+      "network.vit.encoder.layer.6.attention.attention.value.bias",
+      "network.vit.encoder.layer.6.attention.output.dense.weight",
+      "network.vit.encoder.layer.6.attention.output.dense.bias",
+      "network.vit.encoder.layer.6.intermediate.dense.weight",
+      "network.vit.encoder.layer.6.intermediate.dense.bias",
+      "network.vit.encoder.layer.6.output.dense.weight",
+      "network.vit.encoder.layer.6.output.dense.bias",
+      "network.vit.encoder.layer.6.layernorm_before.weight",
+      "network.vit.encoder.layer.6.layernorm_before.bias",
+      "network.vit.encoder.layer.6.layernorm_after.weight",
+      "network.vit.encoder.layer.6.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_7",
+    "peak_lr": 7.1191406250000005e-06,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.7.attention.attention.query.weight",
+      "network.vit.encoder.layer.7.attention.attention.query.bias",
+      "network.vit.encoder.layer.7.attention.attention.key.weight",
+      "network.vit.encoder.layer.7.attention.attention.key.bias",
+      "network.vit.encoder.layer.7.attention.attention.value.weight",
+      "network.vit.encoder.layer.7.attention.attention.value.bias",
+      "network.vit.encoder.layer.7.attention.output.dense.weight",
+      "network.vit.encoder.layer.7.attention.output.dense.bias",
+      "network.vit.encoder.layer.7.intermediate.dense.weight",
+      "network.vit.encoder.layer.7.intermediate.dense.bias",
+      "network.vit.encoder.layer.7.output.dense.weight",
+      "network.vit.encoder.layer.7.output.dense.bias",
+      "network.vit.encoder.layer.7.layernorm_before.weight",
+      "network.vit.encoder.layer.7.layernorm_before.bias",
+      "network.vit.encoder.layer.7.layernorm_after.weight",
+      "network.vit.encoder.layer.7.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_8",
+    "peak_lr": 9.4921875e-06,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.8.attention.attention.query.weight",
+      "network.vit.encoder.layer.8.attention.attention.query.bias",
+      "network.vit.encoder.layer.8.attention.attention.key.weight",
+      "network.vit.encoder.layer.8.attention.attention.key.bias",
+      "network.vit.encoder.layer.8.attention.attention.value.weight",
+      "network.vit.encoder.layer.8.attention.attention.value.bias",
+      "network.vit.encoder.layer.8.attention.output.dense.weight",
+      "network.vit.encoder.layer.8.attention.output.dense.bias",
+      "network.vit.encoder.layer.8.intermediate.dense.weight",
+      "network.vit.encoder.layer.8.intermediate.dense.bias",
+      "network.vit.encoder.layer.8.output.dense.weight",
+      "network.vit.encoder.layer.8.output.dense.bias",
+      "network.vit.encoder.layer.8.layernorm_before.weight",
+      "network.vit.encoder.layer.8.layernorm_before.bias",
+      "network.vit.encoder.layer.8.layernorm_after.weight",
+      "network.vit.encoder.layer.8.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_9",
+    "peak_lr": 1.2656250000000001e-05,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.9.attention.attention.query.weight",
+      "network.vit.encoder.layer.9.attention.attention.query.bias",
+      "network.vit.encoder.layer.9.attention.attention.key.weight",
+      "network.vit.encoder.layer.9.attention.attention.key.bias",
+      "network.vit.encoder.layer.9.attention.attention.value.weight",
+      "network.vit.encoder.layer.9.attention.attention.value.bias",
+      "network.vit.encoder.layer.9.attention.output.dense.weight",
+      "network.vit.encoder.layer.9.attention.output.dense.bias",
+      "network.vit.encoder.layer.9.intermediate.dense.weight",
+      "network.vit.encoder.layer.9.intermediate.dense.bias",
+      "network.vit.encoder.layer.9.output.dense.weight",
+      "network.vit.encoder.layer.9.output.dense.bias",
+      "network.vit.encoder.layer.9.layernorm_before.weight",
+      "network.vit.encoder.layer.9.layernorm_before.bias",
+      "network.vit.encoder.layer.9.layernorm_after.weight",
+      "network.vit.encoder.layer.9.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_10",
+    "peak_lr": 1.6875e-05,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.10.attention.attention.query.weight",
+      "network.vit.encoder.layer.10.attention.attention.query.bias",
+      "network.vit.encoder.layer.10.attention.attention.key.weight",
+      "network.vit.encoder.layer.10.attention.attention.key.bias",
+      "network.vit.encoder.layer.10.attention.attention.value.weight",
+      "network.vit.encoder.layer.10.attention.attention.value.bias",
+      "network.vit.encoder.layer.10.attention.output.dense.weight",
+      "network.vit.encoder.layer.10.attention.output.dense.bias",
+      "network.vit.encoder.layer.10.intermediate.dense.weight",
+      "network.vit.encoder.layer.10.intermediate.dense.bias",
+      "network.vit.encoder.layer.10.output.dense.weight",
+      "network.vit.encoder.layer.10.output.dense.bias",
+      "network.vit.encoder.layer.10.layernorm_before.weight",
+      "network.vit.encoder.layer.10.layernorm_before.bias",
+      "network.vit.encoder.layer.10.layernorm_after.weight",
+      "network.vit.encoder.layer.10.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "block_11",
+    "peak_lr": 2.25e-05,
+    "parameters": 7087872,
+    "parameter_names": [
+      "network.vit.encoder.layer.11.attention.attention.query.weight",
+      "network.vit.encoder.layer.11.attention.attention.query.bias",
+      "network.vit.encoder.layer.11.attention.attention.key.weight",
+      "network.vit.encoder.layer.11.attention.attention.key.bias",
+      "network.vit.encoder.layer.11.attention.attention.value.weight",
+      "network.vit.encoder.layer.11.attention.attention.value.bias",
+      "network.vit.encoder.layer.11.attention.output.dense.weight",
+      "network.vit.encoder.layer.11.attention.output.dense.bias",
+      "network.vit.encoder.layer.11.intermediate.dense.weight",
+      "network.vit.encoder.layer.11.intermediate.dense.bias",
+      "network.vit.encoder.layer.11.output.dense.weight",
+      "network.vit.encoder.layer.11.output.dense.bias",
+      "network.vit.encoder.layer.11.layernorm_before.weight",
+      "network.vit.encoder.layer.11.layernorm_before.bias",
+      "network.vit.encoder.layer.11.layernorm_after.weight",
+      "network.vit.encoder.layer.11.layernorm_after.bias"
+    ]
+  },
+  {
+    "name": "norm_and_head",
+    "peak_lr": 3e-05,
+    "parameters": 2305,
+    "parameter_names": [
+      "network.vit.layernorm.weight",
+      "network.vit.layernorm.bias",
+      "network.classifier.weight",
+      "network.classifier.bias"
+    ]
+  }
+]

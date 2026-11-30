@@ -1,0 +1,29 @@
+[
+  {
+    "name": "selected",
+    "peak_lr": 3e-05,
+    "parameters": 7090177,
+    "parameter_names": [
+      "network.vit.encoder.layer.11.attention.attention.query.weight",
+      "network.vit.encoder.layer.11.attention.attention.query.bias",
+      "network.vit.encoder.layer.11.attention.attention.key.weight",
+      "network.vit.encoder.layer.11.attention.attention.key.bias",
+      "network.vit.encoder.layer.11.attention.attention.value.weight",
+      "network.vit.encoder.layer.11.attention.attention.value.bias",
+      "network.vit.encoder.layer.11.attention.output.dense.weight",
+      "network.vit.encoder.layer.11.attention.output.dense.bias",
+      "network.vit.encoder.layer.11.intermediate.dense.weight",
+      "network.vit.encoder.layer.11.intermediate.dense.bias",
+      "network.vit.encoder.layer.11.output.dense.weight",
+      "network.vit.encoder.layer.11.output.dense.bias",
+      "network.vit.encoder.layer.11.layernorm_before.weight",
+      "network.vit.encoder.layer.11.layernorm_before.bias",
+      "network.vit.encoder.layer.11.layernorm_after.weight",
+      "network.vit.encoder.layer.11.layernorm_after.bias",
+      "network.vit.layernorm.weight",
+      "network.vit.layernorm.bias",
+      "network.classifier.weight",
+      "network.classifier.bias"
+    ]
+  }
+]

@@ -4,6 +4,7 @@ PyYAML==6.0.3
 numpy
 pandas
 scikit-learn
+scipy
 Pillow
 opencv-python-headless
 matplotlib

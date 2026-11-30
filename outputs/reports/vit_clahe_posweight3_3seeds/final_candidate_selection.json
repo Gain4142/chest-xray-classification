@@ -1,0 +1,12 @@
+{
+  "recipe": "Frozen ViT + CLAHE + BCE pos_weight=3",
+  "selection_rule": "Highest 3-seed mean validation AP among this paired recipe comparison; checkpoint selected by validation AP only",
+  "seed": 123,
+  "epoch": 8,
+  "val_auroc": 0.7325308518878016,
+  "val_ap": 0.03444518556187382,
+  "checkpoint": "/workspace/outputs/models/vit_frozen_clahe_posweight3_8ep_ap_v1/vit_seed123/best.pt",
+  "status": "Backup CRC, weight hashes and remote reload reports verified; final validation prediction pending",
+  "supersedes": "CLAHE unweighted seed123 checkpoint; its threshold is not reused",
+  "checkpoint_sha256": "38634d136f1cb469862d1d76048e4d0dd9a31248f0dd87cf76ba0a61a59cfcfe"
+}

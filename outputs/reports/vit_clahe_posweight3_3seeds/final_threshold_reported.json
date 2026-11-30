@@ -1,0 +1,20 @@
+{
+  "source": "User-reported saved validation threshold; predictions CSV not transferred yet",
+  "selection": {
+    "selection": "Highest validation threshold with sensitivity >= 0.95",
+    "checkpoint_epoch": 8,
+    "checkpoint_sha256": "38634d136f1cb469862d1d76048e4d0dd9a31248f0dd87cf76ba0a61a59cfcfe",
+    "validation_predictions_sha256": "ca72f40ab8f40d7ac2f8ce4ac8e9a5e2db0e32f7380e7f07f9aba173632c6d7d",
+    "threshold": 0.28858962655067444,
+    "validation": {
+      "tp": 208,
+      "fn": 10,
+      "fp": 13147,
+      "tn": 3507,
+      "sensitivity": 0.9541284403669725,
+      "specificity": 0.21058004083103157,
+      "ppv": 0.015574691126918757,
+      "npv": 0.9971566676144441
+    }
+  }
+}

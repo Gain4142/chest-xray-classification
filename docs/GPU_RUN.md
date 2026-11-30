@@ -1,5 +1,7 @@
 # Windows GPU 컴퓨터에서 실험 실행하기
 
+현재 `params.yaml`은 최종 선택한 **Frozen ViT + CLAHE + pos_weight=3, 세 시드**를 담는다. 아래 설치 도구는 Windows 네이티브용이며 실제 본27회는 WSL2/Linux GPU 환경에서 실행했다. 최종 결과와 재현 흐름은 [프로젝트 README](../README.md)와 [재현 안내](REPRODUCIBILITY.md)를 기준으로 읽는다.
+
 이 저장소를 GPU 컴퓨터에 복제해 Jupyter에서 실행한다. 이후에는 `git pull`로 코드와 설정을 갱신한다. 원본 영상과 모델 가중치는 Git에 포함되지 않는다.
 
 ## 1. 저장소 받기
@@ -52,19 +54,17 @@ GPU 설치 조합: [PyTorch 공식 설치 명령](https://pytorch.org/get-starte
 
 현재 설정은 저장소 최상위의 **`params.yaml`**이다. Jupyter에 하이퍼파라미터를 따로 적지 않는다. 고정된 데이터 분할 정보는 `experiments/data_split.json`에 분리돼 있다.
 
-| 항목 | 설정 |
+| 항목 | 현재 설정 |
 |---|---|
-| 모델 | DenseNet-121, ViT-B/16 |
+| 모델 | ViT-B/16 |
 | 학습 범위 | 본체 고정, 분류층만 학습 |
-| 에포크 | 모델별 8 |
-| 첫 seed | 42 |
-| Batch size / optimizer / LR | 8 / Adam / 0.001 |
-| Loss | 가중치 없는 BCEWithLogitsLoss |
-| CLAHE / 증강 | 모두 끔 |
-| Best checkpoint | 검증 Average Precision(AUPRC), 동점이면 먼저 나온 에포크 |
-| 보조 지표 | 선택된 체크포인트의 AUROC |
+| 에포크 / seeds | 8 / 42,123,2026 |
+| Batch / optimizer / LR / scheduler | 8 / Adam / 0.001 / constant |
+| Loss | BCEWithLogitsLoss(pos_weight=3) |
+| CLAHE / 증강 | 켬 / 끔 |
+| Best | 검증 AP 최대값, 동점이면 먼저 나온 에포크 |
 
-추가 seed 123, 2026은 첫 비교의 소요 시간과 GPU 사용 가능 시간을 확인한 뒤 실행한다. 테스트 데이터는 이번 모델 선택에 사용하지 않는다.
+원래 DenseNet과 ViT의 비교 조건 및 후속 변경은 [실험표](../outputs/reports/portfolio/all_runs.csv)에 보존했다. 테스트 영상은 학습·검증용 ZIP에 포함되지 않을 수 있으므로 최종 평가 전 [테스트 준비](REPRODUCIBILITY.md#고정-테스트-목록-설치)를 따른다.
 
 터미널에서도 같은 코드를 실행할 수 있다.
 
@@ -82,7 +82,7 @@ GPU 설치 조합: [PyTorch 공식 설치 명령](https://pytorch.org/get-starte
 
 같은 명령을 다시 실행하면 완료된 모델은 재사용하고, 중단된 모델은 마지막 완료 에포크의 `last.pt`에서 이어간다. 가중치·optimizer·난수·배치 순서 상태를 복원한다. 첫 에포크 저장 이전에 끊기면 체크포인트가 없으므로, 해당 불완전 실행 폴더를 다른 이름으로 보관한 뒤 다시 실행한다.
 
-기본 결과는 `outputs/models/baseline_frozen_8ep_ap_v2/`에 저장된다. 실제 위치는 `params.yaml`의 `output_root`와 `experiment_id`를 따른다.
+현재 최종 레시피의 기본 결과는 `outputs/models/vit_frozen_clahe_posweight3_8ep_ap_v1/`에 저장된다. 실제 위치는 `params.yaml`의 `output_root`와 `experiment_id`를 따른다.
 
 - 모델별 `best.pt`, `last.pt`, `history.csv`, `config.json`, `completed.json`
 - `comparison.csv`: 완료된 seed별 비교 결과

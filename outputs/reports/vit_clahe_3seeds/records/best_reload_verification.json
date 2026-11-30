@@ -1,0 +1,23 @@
+[
+  {
+    "run": "vit_seed42",
+    "best_epoch": 7,
+    "val_auprc": 0.033476222202834804,
+    "sha256": "5e32fa607ed2ad6625a3f17507d0e803a2a699400ff3996ac2e11a517bff2b5b",
+    "reload_passed": true
+  },
+  {
+    "run": "vit_seed123",
+    "best_epoch": 8,
+    "val_auprc": 0.03430943630283526,
+    "sha256": "d89b7b30edf7a3b23871322dc70cb7616d16dbdf6db022c0860a1d7b2c8136f4",
+    "reload_passed": true
+  },
+  {
+    "run": "vit_seed2026",
+    "best_epoch": 8,
+    "val_auprc": 0.03268415967807825,
+    "sha256": "c4eea0a3c2e70a03c28315eb17c8225f6dd687d1ad5bc660420f40f99703eac7",
+    "reload_passed": true
+  }
+]

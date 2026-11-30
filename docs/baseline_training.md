@@ -1,3 +1,5 @@
+> 이 문서는 작성 당시의 개발·QC·예비 실험 기록이다. 현재 최종 결과와 완료 상태는 [프로젝트 요약](../README.md) 및 [최종 결과](RESULTS.md)를 참고한다.
+
 # B0 기본 모델 학습
 
 실행: 프로젝트 루트에서 `.\.venv\Scripts\python.exe -m src.train`

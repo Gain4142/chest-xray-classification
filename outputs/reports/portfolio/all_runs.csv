@@ -1,0 +1,28 @@
+setting,experiment_id,model,seed,best_epoch,val_auroc,val_average_precision,minutes,lr,scheduler,vit_training,clahe,pos_weight,source
+DenseNet frozen / constant,baseline_frozen_8ep_ap_v2,densenet,42,3,0.6848971732278,0.023717426341172854,114.48098931078334,0.001,constant,frozen,False,,baseline_3seeds_8ep/records
+DenseNet frozen / constant,baseline_frozen_8ep_ap_v2,densenet,123,3,0.6905198409506821,0.0251298383653766,103.27931096093332,0.001,constant,frozen,False,,baseline_3seeds_8ep/records
+DenseNet frozen / constant,baseline_frozen_8ep_ap_v2,densenet,2026,1,0.6856131761055834,0.025623723304247063,95.32928302728348,0.001,constant,frozen,False,,baseline_3seeds_8ep/records
+ViT frozen / constant,baseline_frozen_8ep_ap_v2,vit,42,7,0.7189065524661128,0.031649069759524244,99.09537853806678,0.001,constant,frozen,False,,baseline_3seeds_8ep/records
+ViT frozen / constant,baseline_frozen_8ep_ap_v2,vit,123,8,0.7185428356743786,0.031951442888788074,98.89740411751663,0.001,constant,frozen,False,,baseline_3seeds_8ep/records
+ViT frozen / constant,baseline_frozen_8ep_ap_v2,vit,2026,8,0.714537268507552,0.03067925348248174,96.21995768346655,0.001,constant,frozen,False,,baseline_3seeds_8ep/records
+ViT last block / constant,vit_lastblock_lr3e5_8ep_ap_v1,vit,42,7,0.7146916518939715,0.029226200635630507,114.68486120364953,3e-05,constant,last_block,False,,vit_lastblock_3seeds/records
+ViT last block / constant,vit_lastblock_lr3e5_8ep_ap_v1,vit,123,8,0.7173058405121837,0.030738008746313692,120.91224014653343,3e-05,constant,last_block,False,,vit_lastblock_3seeds/records
+ViT last block / constant,vit_lastblock_lr3e5_8ep_ap_v1,vit,2026,6,0.7081410312204248,0.03048439859355676,102.1532821785501,3e-05,constant,last_block,False,,vit_lastblock_3seeds/records
+ViT frozen / warmup cosine,vit_frozen_warmcos_8ep_ap_v1,vit,42,8,0.7141241104707469,0.030057036893958625,127.7439239625494,0.001,warmup_cosine,frozen,False,,vit_frozen_warmcos_3seeds/records
+ViT frozen / warmup cosine,vit_frozen_warmcos_8ep_ap_v1,vit,123,6,0.7108279356531146,0.029544817395356516,130.44718087963363,0.001,warmup_cosine,frozen,False,,vit_frozen_warmcos_3seeds/records
+ViT frozen / warmup cosine,vit_frozen_warmcos_8ep_ap_v1,vit,2026,8,0.7139562305884584,0.03042109259952346,131.28656120923407,0.001,warmup_cosine,frozen,False,,vit_frozen_warmcos_3seeds/records
+ViT frozen / CLAHE,vit_frozen_clahe_8ep_ap_v1,vit,42,7,0.7306730179156343,0.033476222202834804,102.19708810013374,0.001,constant,frozen,True,,vit_clahe_3seeds/records
+ViT frozen / CLAHE,vit_frozen_clahe_8ep_ap_v1,vit,123,8,0.7317571446042113,0.03430943630283526,104.09725121163282,0.001,constant,frozen,True,,vit_clahe_3seeds/records
+ViT frozen / CLAHE,vit_frozen_clahe_8ep_ap_v1,vit,2026,8,0.7259937277101239,0.03268415967807825,115.18723955720003,0.001,constant,frozen,True,,vit_clahe_3seeds/records
+ViT frozen / CLAHE / pos_weight 3,vit_frozen_clahe_posweight3_8ep_ap_v1,vit,42,7,0.7322088640577847,0.03383706343604858,124.93506958036839,0.001,constant,frozen,True,3.0,vit_clahe_posweight3_3seeds/records
+ViT frozen / CLAHE / pos_weight 3,vit_frozen_clahe_posweight3_8ep_ap_v1,vit,123,8,0.7325308518878016,0.03444518556187382,126.26812382156592,0.001,constant,frozen,True,3.0,vit_clahe_posweight3_3seeds/records
+ViT frozen / CLAHE / pos_weight 3,vit_frozen_clahe_posweight3_8ep_ap_v1,vit,2026,8,0.7280370696408169,0.03295176968584091,127.22121802829982,0.001,constant,frozen,True,3.0,vit_clahe_posweight3_3seeds/records
+ViT last block / warmup cosine,vit_lastblock_warmcos_8ep_ap_v1,vit,42,8,0.714410704428944,0.028725363351336602,132.88837030173406,3e-05,warmup_cosine,last_block,False,,vit_additional_9runs/records/vit_lastblock_warmcos_8ep_ap_v1
+ViT last block / warmup cosine,vit_lastblock_warmcos_8ep_ap_v1,vit,123,7,0.719694582561646,0.029965461858299243,133.22682099996746,3e-05,warmup_cosine,last_block,False,,vit_additional_9runs/records/vit_lastblock_warmcos_8ep_ap_v1
+ViT last block / warmup cosine,vit_lastblock_warmcos_8ep_ap_v1,vit,2026,8,0.7162174445238932,0.030313261681232596,132.50417844413266,3e-05,warmup_cosine,last_block,False,,vit_additional_9runs/records/vit_lastblock_warmcos_8ep_ap_v1
+ViT LLRD / constant,vit_llrd_constant_8ep_ap_v1,vit,42,3,0.7374099728637803,0.03281647369474735,131.3253490673999,3e-05,constant,llrd,False,,vit_additional_9runs/records/vit_llrd_constant_8ep_ap_v1
+ViT LLRD / constant,vit_llrd_constant_8ep_ap_v1,vit,123,2,0.7417335339996012,0.03463104280712679,131.34390916426636,3e-05,constant,llrd,False,,vit_additional_9runs/records/vit_llrd_constant_8ep_ap_v1
+ViT LLRD / constant,vit_llrd_constant_8ep_ap_v1,vit,2026,4,0.7102685196712805,0.031883273157120764,126.1739863527507,3e-05,constant,llrd,False,,vit_additional_9runs/records/vit_llrd_constant_8ep_ap_v1
+ViT LLRD / warmup cosine,vit_llrd_warmcos_8ep_ap_v1,vit,42,3,0.7328542169112746,0.03076477349981795,120.25425562513361,3e-05,warmup_cosine,llrd,False,,vit_additional_9runs/records/vit_llrd_warmcos_8ep_ap_v1
+ViT LLRD / warmup cosine,vit_llrd_warmcos_8ep_ap_v1,vit,123,4,0.7006659005798536,0.03537033644724335,119.98091107319972,3e-05,warmup_cosine,llrd,False,,vit_additional_9runs/records/vit_llrd_warmcos_8ep_ap_v1
+ViT LLRD / warmup cosine,vit_llrd_warmcos_8ep_ap_v1,vit,2026,3,0.7221682974473445,0.03407385792651964,121.64135875314969,3e-05,warmup_cosine,llrd,False,,vit_additional_9runs/records/vit_llrd_warmcos_8ep_ap_v1
